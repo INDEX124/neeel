@@ -1,4 +1,5 @@
 import { Genre } from "@/lib/domain/typings";
+import { getLocaleFromCookie, getTmdbLanguageCode } from "@/lib/i18n";
 import { NextResponse } from "next/server";
 
 interface GenresResponse {
@@ -8,11 +9,16 @@ interface GenresResponse {
 async function fetchGenresFromTMDB(
   mediaType: "movie" | "tv",
   apiKey: string,
+  locale: "ar" | "en",
 ): Promise<Genre[]> {
   const endpoint = `genre/${mediaType}/list`;
-  const response = await fetch(
-    `https://api.themoviedb.org/3/${endpoint}?api_key=${apiKey}`,
-  );
+  const url = new URL(`https://api.themoviedb.org/3/${endpoint}`);
+  url.searchParams.set("language", getTmdbLanguageCode(locale));
+  const response = await fetch(url.toString(), {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+    },
+  });
   if (!response.ok) {
     console.error(
       `TMDB API error (genres ${mediaType}): ${response.status} ${response.statusText}`,
@@ -37,8 +43,9 @@ export async function GET(request: Request) {
   }
 
   try {
-    const movieGenres = await fetchGenresFromTMDB("movie", apiKey);
-    const tvGenres = await fetchGenresFromTMDB("tv", apiKey);
+    const locale = getLocaleFromCookie(request.headers.get("cookie"));
+    const movieGenres = await fetchGenresFromTMDB("movie", apiKey, locale);
+    const tvGenres = await fetchGenresFromTMDB("tv", apiKey, locale);
 
     const headers = {
       "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",

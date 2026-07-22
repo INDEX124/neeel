@@ -516,3 +516,120 @@ html {
     display: none;
   }
 }
+
+/* ============================================
+   LG webOS TV-first enhancements
+   ============================================ */
+
+/* TV body - large readable typography, safe padding */
+.tv-body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1920px) {
+  .tv-body {
+    font-size: 18px;
+  }
+}
+
+/* Focus rings for D-pad / remote navigation */
+*:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* Remote-friendly card targets */
+.tv-card,
+[role="button"],
+button,
+a,
+select,
+input[type="button"],
+input[type="submit"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Carousel items - horizontal scrolling for TV remote */
+.tv-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+.tv-carousel > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Grid for 10-foot UI */
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  padding: 1rem;
+}
+
+@media (min-width: 1200px) {
+  .tv-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* No hover-only interactions - always show focus state */
+@media (hover: hover) {
+  .tv-card:hover {
+    transform: scale(1.03);
+    transition: transform 0.2s ease;
+  }
+}
+
+/* RTL specific overrides */
+[dir="rtl"] .tv-carousel {
+  direction: rtl;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* Large touch/remote targets for bottom nav */
+.tv-bottom-nav {
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+}
+
+/* Safe screen edge padding for TV */
+@media (min-width: 768px) {
+  .tv-safe-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Back/escape button - always visible and large */
+.tv-escape-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[dir="rtl"] .tv-escape-button {
+  left: auto;
+  right: 1rem;
+}

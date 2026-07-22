@@ -20,7 +20,7 @@ if (!connectionString) {
 }
 
 const pool = postgres(
-  connectionString || "postgres://postgres:postgres@localhost:5432/nyumatflix",
+  connectionString || "postgres://postgres:postgres@localhost:5432/index",
   { max: 1 },
 );
 

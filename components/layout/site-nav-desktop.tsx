@@ -24,6 +24,7 @@ import {
   isCurrentHref,
   isInNavGroup,
   toTitleCase,
+  translateNavTitle,
 } from "@/lib/nav/browse";
 import { cn } from "@/lib/utils";
 import { BrowseSettings } from "@/components/layout/nav/browse-settings";
@@ -147,7 +148,7 @@ const BrowseRootMenu = ({
                     )}
                   </div>
                   <span className="text-sm font-normal text-white">
-                    {toTitleCase(item.title)}
+                    {translateNavTitle(item.title)}
                   </span>
                 </Link>
               </DropdownMenuItem>
@@ -169,13 +170,13 @@ const BrowseRootMenu = ({
                   <Check className="size-4" strokeWidth={1.75} />
                 ) : (
                   <ChevronRight
-                    className="size-4 opacity-55 transition group-hover:translate-x-0.5 group-hover:opacity-90"
+                    className="size-4 opacity-55 transition group-hover:translate-x-0.5 group-focus-within:translate-x-0.5 group-hover:opacity-90 group-focus-within:opacity-90"
                     strokeWidth={1.75}
                   />
                 )}
               </div>
               <span className="text-sm font-normal text-white">
-                {toTitleCase(item.title)}
+                {translateNavTitle(item.title)}
               </span>
             </DropdownMenuItem>
           );
@@ -206,14 +207,14 @@ const BrowseDetailMenu = ({
             event.preventDefault();
             setMenuValue(null);
           }}
-          className="size-9 cursor-pointer justify-center rounded-md p-0 text-muted-foreground hover:text-white focus:bg-white/10 focus:text-white"
+          className="size-11 cursor-pointer justify-center rounded-md p-0 text-muted-foreground hover:text-white focus:bg-white/10 focus:text-white"
           aria-label="back to browse"
         >
           <ChevronLeft className="size-4" strokeWidth={1.75} />
         </DropdownMenuItem>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 pr-9 text-sm font-medium">
           <Icon className="size-4 text-primary" strokeWidth={1.65} />
-          <span>{toTitleCase(item.title)}</span>
+          <span>{translateNavTitle(item.title)}</span>
         </div>
       </div>
 

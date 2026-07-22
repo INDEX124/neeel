@@ -50,7 +50,7 @@ export const MovieOverviewTab = ({
   const formattedRuntime = hasRuntime ? `${hours}h ${minutes}m` : "Runtime TBA";
 
   const releaseDate = details.release_date
-    ? new Date(details.release_date).toLocaleDateString("en-US", {
+    ? new Date(details.release_date).toLocaleDateString("ar-SA", {
         timeZone: "UTC",
         year: "numeric",
         month: "long",

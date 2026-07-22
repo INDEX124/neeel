@@ -234,23 +234,23 @@ export const fetchAllData = async () => {
   ] = await Promise.all([
     fetchTMDBData("/movie/popular", {
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
     fetchTMDBData("/movie/top_rated", {
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
     fetchTMDBData("/tv/popular", {
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
     fetchTMDBData("/tv/top_rated", {
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -259,7 +259,7 @@ export const fetchAllData = async () => {
       with_genres: "28",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -267,7 +267,7 @@ export const fetchAllData = async () => {
       with_genres: "35",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -275,7 +275,7 @@ export const fetchAllData = async () => {
       with_genres: "18",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -283,7 +283,7 @@ export const fetchAllData = async () => {
       with_genres: "53",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -291,7 +291,7 @@ export const fetchAllData = async () => {
       with_genres: "878,14",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -299,7 +299,7 @@ export const fetchAllData = async () => {
       with_genres: "10749,35",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
     }),
 
@@ -309,7 +309,7 @@ export const fetchAllData = async () => {
       "vote_count.lte": "5000",
       sort_by: "vote_average.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -318,7 +318,7 @@ export const fetchAllData = async () => {
       "vote_count.gte": "2000",
       sort_by: "vote_average.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -328,7 +328,7 @@ export const fetchAllData = async () => {
       "primary_release_date.lte": "1989-12-31",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -337,7 +337,7 @@ export const fetchAllData = async () => {
       "primary_release_date.lte": "1999-12-31",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -346,7 +346,7 @@ export const fetchAllData = async () => {
       "primary_release_date.lte": "2009-12-31",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -354,7 +354,7 @@ export const fetchAllData = async () => {
       "primary_release_date.gte": "2023-01-01",
       sort_by: "popularity.desc",
       region: "US",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }),
@@ -363,7 +363,7 @@ export const fetchAllData = async () => {
       with_type: "5",
       "vote_average.gte": "7.5",
       sort_by: "popularity.desc",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       without_genres: "10749",
     }), // Limited Series
@@ -373,7 +373,7 @@ export const fetchAllData = async () => {
       "vote_average.gte": "7.0",
       "vote_count.gte": "1500",
       include_adult: "false",
-      language: "en-US",
+      language: "ar-SA",
       region: "US",
       without_genres: "10749",
     }),
@@ -422,7 +422,6 @@ export async function fetchTMDBData<T = MediaItem>(
   if (isDetailEndpoint) {
     url.searchParams.append("append_to_response", appendItems.join(","));
   }
-  url.searchParams.append("api_key", apiKey);
   url.searchParams.append("page", page.toString());
 
   const isRomanceQuery =
@@ -443,6 +442,11 @@ export async function fetchTMDBData<T = MediaItem>(
         endpoint: url.toString(),
         params: url.searchParams,
         revalidate: 3600,
+        init: {
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        },
       }),
     );
   } catch (error) {
@@ -497,24 +501,44 @@ export async function getNumberOfSeasons(
 
 export async function determineMediaType(id: string | number) {
   try {
+    const apiKey = TMDB_API_KEY || process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error(
+        "❌ TMDB_API_KEY is not defined. Please check your .env.local file.",
+      );
+      return "unknown";
+    }
+
     const movieResponse = await fetch(
-      `${TMDB_BASE_URL}/movie/${id}?api_key=${TMDB_API_KEY}`,
+      `${TMDB_BASE_URL}/movie/${id}?language=ar-SA`,
+      {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      },
     );
 
     if (movieResponse.ok) {
       const movieData = await movieResponse.json();
-      if (!movieData.success === false) {
+      // If status_code is 34, the movie was not found
+      if (!movieData.hasOwnProperty("status_code") || movieData.status_code !== 34) {
         return "movie";
       }
     }
 
     const tvResponse = await fetch(
-      `${TMDB_BASE_URL}/tv/${id}?api_key=${TMDB_API_KEY}`,
+      `${TMDB_BASE_URL}/tv/${id}?language=ar-SA`,
+      {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      },
     );
 
     if (tvResponse.ok) {
       const tvData = await tvResponse.json();
-      if (!tvData.success === false) {
+      // If status_code is 34, the TV show was not found
+      if (!tvData.hasOwnProperty("status_code") || tvData.status_code !== 34) {
         return "tv";
       }
     }
@@ -529,8 +553,25 @@ export async function determineMediaType(id: string | number) {
 export async function fetchMediaDetails(id: string | number) {
   const mediaType = await determineMediaType(id);
   try {
+    const apiKey = TMDB_API_KEY || process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error(
+        "TMDB_API_KEY is not defined. Please check your .env.local file.",
+      );
+      return null;
+    }
+
+    if (mediaType === "unknown") {
+      return null;
+    }
+
     const response = await fetch(
-      `${TMDB_BASE_URL}/${mediaType}/${id}?api_key=${TMDB_API_KEY}`,
+      `${TMDB_BASE_URL}/${mediaType}/${id}?language=ar-SA`,
+      {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      },
     );
     if (response.ok) {
       const data = await response.json();
@@ -544,11 +585,11 @@ export async function fetchMediaDetails(id: string | number) {
 }
 
 export async function getMovieGenreList() {
-  return await movieDb.genreMovieList();
+  return await movieDb.genreMovieList({ language: "ar-SA" });
 }
 
 export async function getTVGenreList() {
-  return await movieDb.genreTvList();
+  return await movieDb.genreTvList({ language: "ar-SA" });
 }
 
 interface CreditItem {
@@ -703,7 +744,7 @@ export async function fetchPersonFilmography(
   try {
     const creditsData = await movieDb.personCombinedCredits({
       id: personId,
-      language: "en-US",
+      language: "ar-SA",
     });
 
     const creditsList = [
@@ -793,7 +834,7 @@ export async function getPersonDetails(
   try {
     const person = await movieDb.personInfo({
       id: personId,
-      language: "en-US",
+      language: "ar-SA",
     });
     return toPersonDetails(person);
   } catch (error) {
@@ -808,14 +849,14 @@ export async function getMovies(
 ): Promise<TmdbMovieListResponse | null> {
   switch (type) {
     case "popular":
-      return await movieDb.moviePopular({ language: "en-US", page });
+      return await movieDb.moviePopular({ language: "ar-SA", page });
     case "top-rated":
-      return await movieDb.movieTopRated({ language: "en-US", page });
+      return await movieDb.movieTopRated({ language: "ar-SA", page });
     case "now-playing":
-      return await movieDb.movieNowPlaying({ language: "en-US", page });
+      return await movieDb.movieNowPlaying({ language: "ar-SA", page });
     case "upcoming":
       return await movieDb.upcomingMovies({
-        language: "en-US",
+        language: "ar-SA",
         page,
         region: "US",
       });
@@ -842,7 +883,7 @@ export async function getMovies(
     case "director-fincher":
       return await fetchMoviesByPerson(7467, page, "Director"); // David Fincher
     default:
-      return await movieDb.moviePopular({ language: "en-US", page });
+      return await movieDb.moviePopular({ language: "ar-SA", page });
   }
 }
 
@@ -852,15 +893,15 @@ export async function getTVShows(
 ): Promise<TmdbTvListResponse | null> {
   switch (type) {
     case "popular":
-      return await movieDb.tvPopular({ language: "en-US", page });
+      return await movieDb.tvPopular({ language: "ar-SA", page });
     case "top-rated":
-      return await movieDb.tvTopRated({ language: "en-US", page });
+      return await movieDb.tvTopRated({ language: "ar-SA", page });
     case "on-the-air":
-      return await movieDb.tvOnTheAir({ language: "en-US", page });
+      return await movieDb.tvOnTheAir({ language: "ar-SA", page });
     case "airing-today":
-      return await movieDb.tvAiringToday({ language: "en-US", page });
+      return await movieDb.tvAiringToday({ language: "ar-SA", page });
     default:
-      return await movieDb.tvPopular({ language: "en-US", page });
+      return await movieDb.tvPopular({ language: "ar-SA", page });
   }
 }
 
@@ -982,6 +1023,15 @@ export async function enrichMediaItemsWithLogos<
                 ) {
                   return false;
                 }
+                return candidate.iso_639_1 === "ar" || candidate.iso_639_1 === null;
+              }) ?? logos.find((candidate) => {
+                if (
+                  typeof candidate !== "object" ||
+                  candidate === null ||
+                  !("iso_639_1" in candidate)
+                ) {
+                  return false;
+                }
                 return candidate.iso_639_1 === "en";
               }) ?? logos[0];
             const logoResult = LogoSchema.safeParse(pick);
@@ -1050,9 +1100,13 @@ export async function fetchAndEnrichMediaItems<
         const detailedTvShowData = detailedData as TmdbTvShowDetails;
         if (detailedTvShowData.images && detailedTvShowData.images.logos) {
           const logos = detailedTvShowData.images.logos;
-          const englishLogoData: Logo | undefined = logos.find(
-            (logo: Logo) => logo.iso_639_1 === "en",
-          );
+          const englishLogoData: Logo | undefined =
+            logos.find(
+              (logo: Logo) => logo.iso_639_1 === "ar" || logo.iso_639_1 === null,
+            ) ??
+            logos.find(
+              (logo: Logo) => logo.iso_639_1 === "en",
+            );
 
           if (englishLogoData) {
             const logoResult = LogoSchema.safeParse(englishLogoData);
@@ -1151,7 +1205,7 @@ export async function fetchMoviesByCompany(
     const params: Params = {
       with_companies: companyId.toString(),
       sort_by: "popularity.desc",
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       page: page.toString(),
     };
@@ -1250,7 +1304,7 @@ async function getCategoryEndpoint(
   page: number = 1,
 ): Promise<string | null> {
   const baseParams = {
-    language: "en-US",
+    language: "ar-SA",
     include_adult: "false",
     page: page.toString(),
   };

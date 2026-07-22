@@ -14,16 +14,12 @@ import { QueryProvider } from "@/lib/query-client";
 import { cn, validateEnv } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
   SITE_URL,
-  UMAMI_CLOUD_WEBSITE_ID,
-  UMAMI_URL,
-  UMAMI_WEBSITE_ID,
 } from "@/lib/constants";
 import {
   DEFAULT_OG_IMAGE,
@@ -34,7 +30,9 @@ import { auth } from "@/auth";
 import { FeatureFlagsProvider } from "@/components/providers/feature-flags-provider";
 import { getSiteFlags, getDefaultSiteFlags } from "@/lib/flags/site-flags";
 import { isFfsHost } from "@/lib/ffs/require-ffs-host";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "@/lib/constants";
+import { getDir, setCurrentLocale } from "@/lib/i18n";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -46,6 +44,9 @@ const manrope = Manrope({
 if (process.env.NODE_ENV !== "production") {
   validateEnv();
 }
+
+const isLocale = (value: string | undefined): value is Locale =>
+  Boolean(value && SUPPORTED_LOCALES.includes(value as Locale));
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
@@ -101,6 +102,10 @@ export default async function RootLayout({
 }>) {
   const session = await auth();
   const host = (await headers()).get("host");
+  const localeCookie = (await cookies()).get("locale")?.value;
+  const locale = isLocale(localeCookie) ? localeCookie : DEFAULT_LOCALE;
+  setCurrentLocale(locale);
+  const dir = getDir(locale);
   const ffsAdminHost = isFfsHost(host);
   let siteFlags = getDefaultSiteFlags();
   try {
@@ -128,41 +133,12 @@ export default async function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={dir}
       className={cn(manrope.variable, "dark")}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "history.scrollRestoration='manual'",
-          }}
-        />
-        {process.env.NODE_ENV === "production" && (
-          <>
-            <Script
-              defer
-              src="/assets/client-runtime.js"
-              data-host-url={`${SITE_URL}/client`}
-              data-website-id={UMAMI_CLOUD_WEBSITE_ID}
-              strategy="afterInteractive"
-            />
-            <Script
-              defer
-              src={`${UMAMI_URL}/script.js`}
-              data-website-id={UMAMI_WEBSITE_ID}
-              strategy="afterInteractive"
-            />
-            <Script
-              defer
-              src={`${UMAMI_URL}/recorder.js`}
-              data-website-id={UMAMI_WEBSITE_ID}
-              strategy="afterInteractive"
-            />
-          </>
-        )}
-      </head>
-      <body className={cn("flex min-h-dvh flex-col bg-background font-sans")}>
+      <body className={cn("flex min-h-dvh flex-col bg-background font-sans tv-body")}>
         <JsonLdScript data={buildWebsiteStructuredData()} />
         <RouteScrollReset />
         <QueryProvider>

@@ -32,6 +32,7 @@ import {
   shouldBypassTmdbDataCache,
   tmdbFetchInit,
 } from "@/lib/tmdb-cache-policy";
+import { getTmdbLanguageCode } from "@/lib/i18n";
 import { withDevelopmentDataCache } from "@/lib/server/development-data-cache";
 
 export type MovieListType =
@@ -303,17 +304,25 @@ export type WithCredits = {
 };
 
 const baseUrl = "https://api.themoviedb.org/3";
-const apiKey = process.env.TMDB_API_KEY ?? "";
 
-const apiConfig = {
-  baseUrl,
-  defaultHeaders: {
-    "Content-Type": "application/json",
-  } as Record<string, string>,
-  defaultParams: {
-    ...(apiKey ? { api_key: apiKey } : {}),
-  } as Record<string, string>,
+const getApiConfig = () => {
+  const apiKey = process.env.TMDB_API_KEY ?? "";
+  if (!apiKey && typeof window === "undefined") {
+    console.warn("TMDB_API_KEY is not defined");
+  }
+  return {
+    baseUrl,
+    defaultHeaders: {
+      "Content-Type": "application/json",
+      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+    } as Record<string, string>,
+    defaultParams: {
+      language: getTmdbLanguageCode(),
+    } as Record<string, string>,
+  };
 };
+
+let apiConfig = getApiConfig();
 
 type FetcherOptions = {
   endpoint: string;

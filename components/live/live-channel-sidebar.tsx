@@ -235,8 +235,8 @@ function ChannelRow({
       ) : (
         <span
           className={cn(
-            "size-1.5 shrink-0 rounded-full bg-transparent transition group-hover:bg-muted-foreground/40",
-            active && "bg-primary group-hover:bg-primary",
+            "size-1.5 shrink-0 rounded-full bg-transparent transition group-hover:bg-muted-foreground/40 group-focus-within:bg-muted-foreground/40",
+            active && "bg-primary group-hover:bg-primary group-focus-within:bg-primary",
           )}
           aria-hidden="true"
         />

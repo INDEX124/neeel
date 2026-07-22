@@ -255,7 +255,7 @@ export function ScrapeHlsPlayer({
   const introDbPlayerStyle: ScrapePlayerStyle | undefined =
     introDbChapterGradient
       ? ({
-          "--nyumat-introdb-chapter-gradient": introDbChapterGradient,
+          "--index-introdb-chapter-gradient": introDbChapterGradient,
         } as ScrapePlayerStyle)
       : undefined;
 
@@ -512,7 +512,7 @@ export function ScrapeHlsPlayer({
       <MediaPlayer
         key={activePlayUrl}
         ref={playerRef}
-        className="nyumat-scrape-player h-full w-full"
+        className="index-scrape-player h-full w-full"
         style={introDbPlayerStyle}
         src={playerSrc}
         title={title}

@@ -31,7 +31,7 @@ export const CatalogSpotlight: React.FC<CatalogSpotlightProps> = async ({
       id,
       append: "images",
     });
-    const logo = item.images?.logos.find((l) => l.iso_639_1 === "en");
+    const logo = item.images?.logos.find((l) => l.iso_639_1 === "ar" || l.iso_639_1 === null) ?? item.images?.logos.find((l) => l.iso_639_1 === "en");
 
     const backdropUrl = item.backdrop_path
       ? tmdbImage.backdrop(item.backdrop_path, "w1280")
@@ -45,7 +45,7 @@ export const CatalogSpotlight: React.FC<CatalogSpotlightProps> = async ({
         )}
       >
         {backdropUrl ? (
-          <div className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-700 group-hover:opacity-50">
+          <div className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-700 group-hover:opacity-50 group-focus-within:opacity-50">
             <Image
               src={backdropUrl}
               alt=""
@@ -153,7 +153,7 @@ export const CatalogSpotlight: React.FC<CatalogSpotlightProps> = async ({
     id,
     append: "images",
   });
-  const logo = item.images?.logos.find((l) => l.iso_639_1 === "en");
+  const logo = item.images?.logos.find((l) => l.iso_639_1 === "ar" || l.iso_639_1 === null) ?? item.images?.logos.find((l) => l.iso_639_1 === "en");
 
   const backdropUrl = item.backdrop_path
     ? tmdbImage.backdrop(item.backdrop_path, "w1280")
@@ -167,7 +167,7 @@ export const CatalogSpotlight: React.FC<CatalogSpotlightProps> = async ({
       )}
     >
       {backdropUrl ? (
-        <div className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-700 group-hover:opacity-50">
+        <div className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-700 group-hover:opacity-50 group-focus-within:opacity-50">
           <Image
             src={backdropUrl}
             alt=""

@@ -125,7 +125,7 @@ export function HeroTvEpisodePanel({
   ]);
 
   const selectedSeasonQuery = useQuery({
-    queryKey: ["nyumatflix", "media", "tv", tvId, "season", selectedSeason],
+    queryKey: ["index", "media", "tv", tvId, "season", selectedSeason],
     queryFn: () => fetchSeasonDetails(tvId, selectedSeason),
     enabled:
       isHydrated &&
@@ -135,7 +135,7 @@ export function HeroTvEpisodePanel({
   });
 
   const animeSeasonMapQuery = useQuery({
-    queryKey: ["nyumatflix", "anime-season-map", tvId, selectedSeason],
+    queryKey: ["index", "anime-season-map", tvId, selectedSeason],
     queryFn: async (): Promise<AnimeSeasonMap> => {
       const response = await fetch(
         `/api/map?tmdbShowId=${encodeURIComponent(tvId)}&tmdbSeason=${selectedSeason}&sourceAnilistId=${defaultAnilistId}`,
@@ -346,13 +346,13 @@ export function HeroTvEpisodePanel({
             }}
           >
             <SelectTrigger
-              aria-label="Select season"
+              aria-label="اختر الموسم"
               className={cn(
                 "h-12 w-full cursor-pointer rounded-lg border-border/80 bg-card/50 px-4 text-base shadow-none sm:w-56",
                 "focus:ring-offset-background",
               )}
             >
-              <SelectValue placeholder="Season" />
+              <SelectValue placeholder="الموسم" />
             </SelectTrigger>
             <SelectContent className="border-border bg-popover/95">
               {useAnimeSeasonGroups
@@ -381,8 +381,8 @@ export function HeroTvEpisodePanel({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search episode..."
-              aria-label="Search episodes across all seasons"
+              placeholder="ابحث عن حلقة..."
+               aria-label="ابحث عن حلقات في جميع المواسم"
               suppressHydrationWarning
               className="h-12 rounded-lg border-border/80 bg-card/50 pl-9 text-base placeholder:text-muted-foreground/80"
             />
@@ -399,8 +399,8 @@ export function HeroTvEpisodePanel({
             }
             aria-label={
               sortDirection === "asc"
-                ? "Sort newest episodes first"
-                : "Sort oldest episodes first"
+                ? "ترتيب من الأحدث إلى الأقدم"
+                : "ترتيب من الأقدم إلى الأحدث"
             }
             className="h-12 w-12 shrink-0 rounded-lg border border-border/80 bg-card/50 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
           >
@@ -415,7 +415,7 @@ export function HeroTvEpisodePanel({
 
       {searchActive ? (
         <p className="text-[11px] text-muted-foreground">
-          Searching all seasons ({episodeIndex.length} episodes)
+          البحث في جميع المواسم ({episodeIndex.length} حلقة)
         </p>
       ) : null}
 
@@ -431,8 +431,8 @@ export function HeroTvEpisodePanel({
           ) : displayedList.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
               {!searchActive && seasonEpisodes.length === 0
-                ? "No episodes for this season."
-                : "No episodes match your search."}
+                ? "لا توجد حلقات لهذا الموسم."
+                : "لا توجد حلقات تطابق بحثك."}
             </p>
           ) : (
             displayedList.map(({ episode, seasonNumber: epSeason }) => {
@@ -501,7 +501,7 @@ export function HeroTvEpisodePanel({
                       {episode.air_date ? (
                         <span>
                           {new Date(episode.air_date).toLocaleDateString(
-                            "en-US",
+                            "ar-SA",
                             {
                               timeZone: "UTC",
                               year: "numeric",

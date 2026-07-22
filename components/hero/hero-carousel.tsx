@@ -481,11 +481,11 @@ export const CarouselDetails = React.memo(function CarouselDetails({
                             posterPath={item.poster_path ?? undefined}
                             title={itemTitle}
                             size="small"
-                            className="transition-transform duration-300 group-hover:scale-105"
+                            className="transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105"
                           />
                         </div>
                         <p
-                          className={`mt-2 text-xs font-medium text-white transition-opacity duration-300 line-clamp-2 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+                          className={`mt-2 text-xs font-medium text-white transition-opacity duration-300 line-clamp-2 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"}`}
                         >
                           {itemTitle}
                         </p>

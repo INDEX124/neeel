@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildCatalogMetadata({
     title: pages.trending.movie.title,
     description:
-      "See what movies are trending today and this week on NyumatFlix.",
+      "اكتشف الأفلام الرائجة اليوم وهذا الأسبوع على Index.",
     path: pages.trending.movie.link,
   });
 }

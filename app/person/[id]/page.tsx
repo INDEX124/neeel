@@ -49,14 +49,14 @@ export async function generateMetadata(
 
     const description = person.biography
       ? truncateDescription(person.biography)
-      : `Explore movies and TV shows featuring ${person.name} on NyumatFlix.`;
+      : `Explore movies and TV shows featuring ${person.name} on Index.`;
 
     return buildPageMetadata({
       title: `${person.name} - Filmography`,
       description,
       path: `/person/${personId}`,
       ogType: "profile",
-      imageAlt: `${person.name} on NyumatFlix`,
+      imageAlt: `${person.name} على Index`,
       includeDefaultImage: false,
     });
   } catch {
@@ -156,7 +156,7 @@ export default async function PersonPage(props: PersonPageProps) {
                         <span className="text-white">
                           Born:{" "}
                           {new Date(person.birthday).toLocaleDateString(
-                            "en-US",
+                            "ar-SA",
                             { timeZone: "UTC" },
                           )}
                         </span>
@@ -168,7 +168,7 @@ export default async function PersonPage(props: PersonPageProps) {
                         <Calendar size={18} className="text-gray-400" />
                         <span className="text-white">
                           Died:{" "}
-                          {new Date(deathday).toLocaleDateString("en-US", {
+                          {new Date(deathday).toLocaleDateString("ar-SA", {
                             timeZone: "UTC",
                           })}
                         </span>

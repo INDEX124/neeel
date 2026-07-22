@@ -57,7 +57,7 @@ export function HorizontalCard({
   return (
     <Card
       className={cn(
-        "group relative h-full overflow-hidden border transition-all duration-300",
+        "tv-card group relative h-full overflow-hidden border transition-all duration-300",
         isRowInteraction
           ? "cursor-pointer"
           : "cursor-grab select-none active:cursor-grabbing",
@@ -77,8 +77,8 @@ export function HorizontalCard({
           className={cn(
             "absolute inset-0 transition-opacity duration-700",
             isCompact
-              ? "opacity-20 group-hover:opacity-30"
-              : "opacity-15 group-hover:opacity-25",
+              ? "opacity-20 group-hover:opacity-30 group-focus-within:opacity-30"
+              : "opacity-15 group-hover:opacity-25 group-focus-within:opacity-25",
           )}
         >
           <Image
@@ -134,12 +134,12 @@ export function HorizontalCard({
                   onClick={onNavigate}
                   onFocus={schedulePrefetch}
                   onPointerEnter={schedulePrefetch}
-                  className={cn(
-                    "pointer-events-auto flex cursor-pointer items-center justify-center rounded-full",
-                    isCompact
-                      ? "size-12 opacity-90"
-                      : "size-20 scale-75 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100",
-                  )}
+            className={cn(
+              "pointer-events-auto flex cursor-pointer items-center justify-center rounded-full",
+              isCompact
+                ? "size-12 opacity-90"
+                : "size-20 scale-75 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100",
+            )}
                   aria-label={`View ${title}`}
                 >
                   <Icons.play

@@ -42,7 +42,7 @@ export const NavbarAuth = ({
             onClick={onMobileLinkClick}
           >
             <LogIn className="inline mr-2 h-4 w-4" />
-            Sign In
+            تسجيل الدخول
           </Link>
         )}
       </>

@@ -56,13 +56,20 @@ const readNumber = (value: unknown, fallback = 0) =>
 const readNullableNumber = (value: unknown) =>
   typeof value === "number" && Number.isFinite(value) ? value : null;
 
-const pickEnglishLogo = (logos: unknown) => {
+const pickArabicLogo = (logos: unknown) => {
   if (!Array.isArray(logos) || logos.length === 0) {
     return undefined;
   }
 
   const selected =
     logos.find((logo): logo is TmdbLogo => {
+      return (
+        typeof logo === "object" &&
+        logo !== null &&
+        "iso_639_1" in logo &&
+        (logo.iso_639_1 === "ar" || logo.iso_639_1 === null)
+      );
+    }) ?? logos.find((logo): logo is TmdbLogo => {
       return (
         typeof logo === "object" &&
         logo !== null &&
@@ -84,18 +91,22 @@ const pickTvCertification = (
   return usRating?.rating || null;
 };
 
-const tvDetailFetchInit = (id: string, append: string) =>
-  tmdbFetchInit({
+const tvDetailFetchInit = (id: string, append: string) => {
+  const baseInit = tmdbFetchInit({
     endpoint: `/tv/${id}`,
     params: { append_to_response: append },
     revalidate: CACHE_REVALIDATE_SECONDS,
   });
+  return baseInit;
+};
 
-const tvSeasonFetchInit = (tvId: string, seasonNumber: number) =>
-  tmdbFetchInit({
+const tvSeasonFetchInit = (tvId: string, seasonNumber: number) => {
+  const baseInit = tmdbFetchInit({
     endpoint: `/tv/${tvId}/season/${seasonNumber}`,
     revalidate: CACHE_SEASON_REVALIDATE_SECONDS,
   });
+  return baseInit;
+};
 
 const toSlimEpisode = (
   episode: RawEpisode,
@@ -141,24 +152,37 @@ const toSlimSeasonDetails = (raw: RawSeasonDetails): SeasonDetails | null => {
 
 export async function fetchTVShowDetails(id: string): Promise<TvShowDetails> {
   try {
-    const baseUrl = `https://api.themoviedb.org/3/tv/${id}?api_key=${process.env.TMDB_API_KEY}&language=en-US`;
+    const apiKey = process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error("TMDB_API_KEY is not defined");
+      throw new Error("TMDB_API_KEY is not configured");
+    }
 
     const [res1, res2, res3] = await Promise.all([
-      fetch(
-        `${baseUrl}&append_to_response=content_ratings,keywords,external_ids`,
-        tvDetailFetchInit(id, "content_ratings,keywords,external_ids"),
-      ),
-      fetch(
-        `${baseUrl}&append_to_response=videos,images`,
-        tvDetailFetchInit(id, "videos,images"),
-      ),
-      fetch(
-        `${baseUrl}&append_to_response=recommendations,similar,reviews`,
-        tvDetailFetchInit(id, "recommendations,similar,reviews"),
-      ),
+      fetch(`https://api.themoviedb.org/3/tv/${id}?append_to_response=content_ratings,keywords,external_ids`, {
+        ...tvDetailFetchInit(id, "content_ratings,keywords,external_ids"),
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }),
+      fetch(`https://api.themoviedb.org/3/tv/${id}?append_to_response=videos,images`, {
+        ...tvDetailFetchInit(id, "videos,images"),
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }),
+      fetch(`https://api.themoviedb.org/3/tv/${id}?append_to_response=recommendations,similar,reviews`, {
+        ...tvDetailFetchInit(id, "recommendations,similar,reviews"),
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }),
     ]);
 
     if (!res1.ok || !res2.ok || !res3.ok) {
+      console.error(
+        `TMDB API error: ${res1.status} ${res2.status} ${res3.status}`,
+      );
       throw new Error(
         `Failed to fetch TV show details: ${res1.status} ${res2.status} ${res3.status}`,
       );
@@ -179,12 +203,12 @@ export async function fetchTVShowDetails(id: string): Promise<TvShowDetails> {
         crew: [],
       },
       content_rating: pickTvCertification(data1.content_ratings),
-      logo: pickEnglishLogo(data2.images?.logos),
+      logo: pickArabicLogo(data2.images?.logos),
     };
 
     return data;
   } catch (error) {
-    console.error(error);
+    console.error("Error fetching TV show details:", error);
     throw new Error("Failed to fetch TV show details");
   }
 }
@@ -198,16 +222,31 @@ export async function fetchSeasonDetailsServer(
   }
 
   try {
+    const apiKey = process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error("TMDB_API_KEY is not defined");
+      return null;
+    }
+
     const response = await fetch(
-      `https://api.themoviedb.org/3/tv/${tvId}/season/${seasonNumber}?api_key=${process.env.TMDB_API_KEY}&language=en-US`,
-      tvSeasonFetchInit(tvId, seasonNumber),
+      `https://api.themoviedb.org/3/tv/${tvId}/season/${seasonNumber}`,
+      {
+        ...tvSeasonFetchInit(tvId, seasonNumber),
+        headers: {
+          ...tvSeasonFetchInit(tvId, seasonNumber).headers,
+          Authorization: `Bearer ${apiKey}`,
+        },
+      },
     );
     if (!response.ok) {
+      console.error(
+        `Failed to fetch season details: ${response.status}`,
+      );
       throw new Error(`Failed to fetch season details: ${response.status}`);
     }
     return toSlimSeasonDetails(await response.json());
   } catch (error) {
-    console.error(error);
+    console.error("Error fetching season details:", error);
     return null;
   }
 }

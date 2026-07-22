@@ -24,6 +24,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { t } from "@/lib/i18n";
 
 interface TrendCarouselProps {
   title?: string;
@@ -148,7 +149,7 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
               )}
               prefetch={false}
             >
-              More
+              {t("common.viewAll")}
             </Link>
           )}
 
@@ -172,10 +173,11 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
               onClick={handleCarouselPrev}
               size="sm"
               variant="outline"
-              aria-label="Previous page of titles"
+              aria-label={t("common.previousPageOf") + " " + (title ?? "")}
+
             >
               <ArrowLeft className="size-3" />
-              <span className="sr-only">Previous page</span>
+              <span className="sr-only">{t("common.previousPage")}</span>
             </Button>
             <Button
               type="button"
@@ -183,10 +185,11 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
               onClick={handleCarouselNext}
               size="sm"
               variant="outline"
-              aria-label="Next page of titles"
+              aria-label={t("common.nextPageOf") + " " + (title ?? "")}
+
             >
               <ArrowRight className="size-3" />
-              <span className="sr-only">Next page</span>
+              <span className="sr-only">{t("common.nextPage")}</span>
             </Button>
           </div>
         </div>

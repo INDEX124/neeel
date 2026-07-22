@@ -148,7 +148,7 @@ export default async function MoviesCatalogPage(props: PageProps) {
     });
     const providers = providerResponse.results ?? [];
 
-    const { genres } = await tmdb.genres.movie();
+    const { genres = [] } = await tmdb.genres.movie();
 
     if (layoutState.isResultsLayout || movies.length === 0) {
       return (
@@ -368,7 +368,7 @@ export default async function MoviesCatalogPage(props: PageProps) {
     );
   }
 
-  const [catalogResponse, { genres }, providerResponse] = await Promise.all([
+  const [catalogResponse, { genres = [] }, providerResponse] = await Promise.all([
     view === "trending"
       ? tmdb.trending.movie({
           time: parseTrendingTime(sp.trending_time),

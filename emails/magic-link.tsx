@@ -17,10 +17,7 @@ interface MagicLinkEmailProps {
 }
 
 export const MagicLinkEmail = ({ url, host: _host }: MagicLinkEmailProps) => {
-  const logoSrc =
-    process.env.NODE_ENV === "production"
-      ? "https://nyumatflix.com/logo.webp"
-      : "/static/logo.webp";
+  const logoSrc = "/logo.webp";
 
   return (
     <Html>
@@ -33,7 +30,7 @@ export const MagicLinkEmail = ({ url, host: _host }: MagicLinkEmailProps) => {
               src={logoSrc}
               width="48"
               height="48"
-              alt="Nyumatflix"
+              alt="Index"
               style={logo}
             />
           </Section>
@@ -56,8 +53,8 @@ export const MagicLinkEmail = ({ url, host: _host }: MagicLinkEmailProps) => {
             <Text style={signature}>Cheers,</Text>
             <Text style={signature}>
               - The{" "}
-              <Link href="https://nyumatflix.com" style={link}>
-                nyumatflix.com
+              <Link href="https://github.com/MMUU6699" style={link}>
+                Index
               </Link>{" "}
               team
             </Text>
@@ -68,7 +65,7 @@ export const MagicLinkEmail = ({ url, host: _host }: MagicLinkEmailProps) => {
               src={logoSrc}
               width="24"
               height="24"
-              alt="Nyumatflix"
+              alt="Index"
               style={footerLogo}
             />
             <Text style={footer}>

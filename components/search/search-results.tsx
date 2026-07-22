@@ -183,15 +183,15 @@ export function PeopleInfiniteScroll({ query }: PeopleInfiniteScrollProps) {
                 className="group text-left w-full focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background rounded-md"
                 aria-label={`View ${person.name}`}
               >
-                <div className="rounded-md overflow-hidden aspect-3/4 bg-muted relative group-hover:ring-2 group-hover:ring-primary/50 transition-all duration-300">
+                <div className="rounded-md overflow-hidden aspect-3/4 bg-muted relative group-hover:ring-2 group-hover:ring-primary/50 group-focus-within:ring-2 group-focus-within:ring-primary/50 transition-all duration-300">
                   <PersonCollage
                     knownFor={person.known_for}
                     profilePath={person.profile_path}
-                    className="group-hover:scale-[1.02] transition-transform duration-300"
+                    className="group-hover:scale-[1.02] group-focus-within:scale-[1.02] transition-transform duration-300"
                   />
                 </div>
                 <div className="mt-2 space-y-0.5">
-                  <p className="text-xs font-medium text-foreground/90 line-clamp-1 group-hover:text-primary transition-colors">
+                  <p className="text-xs font-medium text-foreground/90 line-clamp-1 group-hover:text-primary group-focus-within:text-primary transition-colors">
                     {person.name}
                   </p>
                   {person.known_for_department && (

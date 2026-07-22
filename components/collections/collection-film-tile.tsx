@@ -51,7 +51,7 @@ export function CollectionFilmTile({
             fill
             priority={priority}
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 group-hover:scale-105 group-focus-within:scale-105"
           />
         ) : (
           <MediaPoster
@@ -71,7 +71,7 @@ export function CollectionFilmTile({
             <p className="text-[9px] text-white/70 sm:text-[10px]">{year}</p>
           ) : null}
         </div>
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           <Icons.play className="size-6 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:size-7" />
         </div>
       </Link>
@@ -93,10 +93,10 @@ export function CollectionFilmTile({
         alt={title}
         priority={priority}
         size="w342"
-        className="aspect-2/3! h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        className="aspect-2/3! h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 group-focus-within:scale-105"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="absolute inset-x-0 bottom-0 translate-y-1 p-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
+      <div className="absolute inset-x-0 bottom-0 translate-y-1 p-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0 group-hover:opacity-100 group-focus-within:opacity-100">
         <p className="line-clamp-2 text-[10px] font-semibold leading-tight text-white sm:text-[11px]">
           {title}
         </p>
@@ -104,7 +104,7 @@ export function CollectionFilmTile({
           <p className="mt-0.5 text-[9px] text-white/70">{year}</p>
         ) : null}
       </div>
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
         <Icons.play className="size-6 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:size-7" />
       </div>
     </Link>

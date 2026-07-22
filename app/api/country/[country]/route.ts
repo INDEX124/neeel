@@ -34,7 +34,7 @@ export async function GET(
     const countryCode = params.country;
 
     const queryParams: Record<string, string> = {
-      language: "en-US",
+      language: "ar-SA",
       include_adult: "false",
       sort_by: sortBy,
     };

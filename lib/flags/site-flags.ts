@@ -90,8 +90,12 @@ export function resolveSiteFlags(raw: Record<string, boolean>): SiteFlags {
 }
 
 export async function getSiteFlags(): Promise<SiteFlags> {
-  const raw = await readAdminFlagState();
-  return resolveSiteFlags(raw);
+  try {
+    const raw = await readAdminFlagState();
+    return resolveSiteFlags(raw);
+  } catch {
+    return getDefaultSiteFlags();
+  }
 }
 
 export function getDefaultSiteFlags(): SiteFlags {

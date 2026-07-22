@@ -33,9 +33,13 @@ async function tmdbOgFetch<T>(path: string): Promise<T | null> {
   if (!apiKey) return null;
 
   try {
-    const url = `${TMDB_BASE}${path}?api_key=${apiKey}&language=en-US`;
-    const response = await fetch(url, {
+    const url = new URL(`${TMDB_BASE}${path}`);
+    url.searchParams.set("language", "ar-SA");
+    const response = await fetch(url.toString(), {
       next: { revalidate: OG_TMDB_REVALIDATE_SECONDS },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
     });
     if (!response.ok) return null;
     return (await response.json()) as T;
@@ -66,9 +70,13 @@ const fetchOgPersonCastCreditsUncached = async (
   if (!apiKey) return [];
 
   try {
-    const url = `${TMDB_BASE}/person/${personId}/combined_credits?api_key=${apiKey}&language=en-US`;
-    const response = await fetch(url, {
+    const url = new URL(`${TMDB_BASE}/person/${personId}/combined_credits`);
+    url.searchParams.set("language", "ar-SA");
+    const response = await fetch(url.toString(), {
       next: { revalidate: OG_TMDB_REVALIDATE_SECONDS },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
     });
     if (!response.ok) return [];
 

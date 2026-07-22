@@ -6,6 +6,7 @@ import {
   mapMediaListToCanonicalCardsValue,
   mapPersonToCanonicalCardValue,
 } from "@/lib/cards/mappers";
+import { getLocaleFromCookie, getTmdbLanguageCode } from "@/lib/i18n";
 import {
   CanonicalMediaCard,
   CanonicalPersonCard,
@@ -53,18 +54,26 @@ export async function GET(request: Request) {
   }
 
   try {
+    const locale = getLocaleFromCookie(request.headers.get("cookie"));
     const baseUrl = "https://api.themoviedb.org/3/search";
     const commonParams = new URLSearchParams({
-      api_key: apiKey,
       query: query.trim(),
       page: page,
       include_adult: "false",
-      language: "en-US",
+      language: getTmdbLanguageCode(locale),
     });
 
     const [movieResponse, tvResponse] = await Promise.all([
-      fetch(`${baseUrl}/movie?${commonParams}`),
-      fetch(`${baseUrl}/tv?${commonParams}`),
+      fetch(`${baseUrl}/movie?${commonParams}`, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }),
+      fetch(`${baseUrl}/tv?${commonParams}`, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }),
     ]);
 
     if (!movieResponse.ok || !tvResponse.ok) {
@@ -112,13 +121,17 @@ export async function GET(request: Request) {
     const people: Person[] = [];
     if (page === "1") {
       const peopleUrl = new URL(`${baseUrl}/person`);
-      peopleUrl.searchParams.append("api_key", apiKey);
+      peopleUrl.searchParams.append("language", getTmdbLanguageCode(locale));
       peopleUrl.searchParams.append("query", query.trim());
       peopleUrl.searchParams.append("page", "1");
       peopleUrl.searchParams.append("include_adult", "false");
 
       try {
-        const peopleResponse = await fetch(peopleUrl.toString());
+        const peopleResponse = await fetch(peopleUrl.toString(), {
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        });
         if (peopleResponse.ok) {
           const peopleData = await peopleResponse.json();
           if (Array.isArray(peopleData.results)) {

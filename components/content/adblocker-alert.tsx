@@ -58,26 +58,26 @@ export const AdblockerAlert = ({
       >
         <AlertDialogHeader>
           <AlertDialogTitle>
-            Are you sure you don&apos;t want an ad-blocker?
+            هل أنت متأكد أنك لا تريد مانع إعلانات؟
           </AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="space-y-3 text-sm text-muted-foreground">
               <p>
-                <a
-                  href="https://nyumatflix.com"
-                  className="font-bold text-primary hover:underline"
-                >
-                  nyumatflix.com
-                </a>{" "}
-                itself is ad-free. However, the embed providers we aggregate
-                from often inject scripts within their iframes to display popups
-                and/or ads.
+                  <a
+                    href="https://github.com/MMUU6699"
+                    className="font-bold text-primary hover:underline"
+                  >
+                    Index
+                  </a>{" "}
+                  نفسه خالٍ من الإعلانات. لكن مزودي التضمين الذين نجمّع منهم
+                  غالباً ما يحقنون نصوصاً برمجية داخل iframes لعرض نوافذ منبثقة
+                  و/أو إعلانات.
               </p>
               <p>
-                If you want no ads <em className="italic">and</em> don&apos;t
-                want to install an ad blocker, use the{" "}
+                إذا كنت تريد عدم وجود إعلانات <em className="italic">ولا</em>
+                تريد تثبيت مانع إعلانات، استخدم طريقة{" "}
                 <span className="font-semibold text-primary">Scrape</span>{" "}
-                method in the server selector.
+                في منتقي الخادم.
               </p>
             </div>
           </AlertDialogDescription>
@@ -100,7 +100,7 @@ export const AdblockerAlert = ({
                   onClick={handleShowOptions}
                   aria-label="Show ad blocker options"
                 >
-                  Show me ad blockers
+                  أظهر لي مانعات الإعلانات
                 </Button>
                 <Button
                   variant="outline"
@@ -108,7 +108,7 @@ export const AdblockerAlert = ({
                   onClick={handleProceed}
                   aria-label="Proceed without ad blocker"
                 >
-                  No thanks, I&apos;m fine with popups
+                  لا شكراً، لا مانع لدي من النوافذ المنبثقة
                 </Button>
               </motion.div>
             ) : (
@@ -127,7 +127,7 @@ export const AdblockerAlert = ({
                     onClick={handleProceed}
                     aria-label="Continue to home"
                   >
-                    No thanks, I&apos;m fine with popups
+                    لا شكراً، لا مانع لدي من النوافذ المنبثقة
                   </Button>
                 </div>
               </motion.div>

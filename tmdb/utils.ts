@@ -89,11 +89,11 @@ const runtime = (minutes: number) => {
   const hours = Math.floor(minutes / 60);
   const mins = minutes % 60;
 
-  return `${hours ? hours + "h" : ""} ${mins}min`;
+  return `${hours ? hours + "س" : ""} ${mins}د`;
 };
 
 const date = (date: string) => {
-  return new Date(date).toLocaleDateString("en-US", {
+  return new Date(date).toLocaleDateString("ar-SA", {
     dateStyle: "long",
   });
 };
@@ -101,7 +101,7 @@ const date = (date: string) => {
 const year = (date: string) => new Date(date).getFullYear();
 
 const currency = (x: number) => {
-  const formatter = new Intl.NumberFormat("en-US", {
+  const formatter = new Intl.NumberFormat("ar-SA", {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 0,
@@ -111,7 +111,7 @@ const currency = (x: number) => {
 
 const country = (code: string) => {
   try {
-    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+    return new Intl.DisplayNames(["ar"], { type: "language" }).of(code) ?? code;
   } catch {
     return code;
   }

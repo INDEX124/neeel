@@ -31,7 +31,8 @@ export type GetGenresResponse = {
 };
 
 export type Language =
-  | "en-US"
+  | "ar-SA"
+  | "ar-SA"
   | "es-ES"
   | "fr-FR"
   | "de-DE"
@@ -507,6 +508,7 @@ type CountryCode =
   | "PT"
   | "RO"
   | "RU"
+  | "SA"
   | "SE"
   | "SG"
   | "TH"

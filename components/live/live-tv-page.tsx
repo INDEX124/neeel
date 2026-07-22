@@ -15,7 +15,7 @@ import {
 import type { LiveChannel, LiveChannelsResponse } from "@/lib/live/types";
 
 const ALL_CATEGORIES = "all";
-const DEFAULT_DOCUMENT_TITLE = "Live TV | NyumatFlix";
+const DEFAULT_DOCUMENT_TITLE = "بث مباشر | Index";
 
 type LiveTvPageProps = {
   initialGuide: LiveChannelsResponse;
@@ -116,7 +116,7 @@ export function LiveTvPage({
 
   useEffect(() => {
     document.title = selectedChannel
-      ? `${selectedChannel.name} Live | NyumatFlix`
+      ? `${selectedChannel.name} بث مباشر | Index`
       : DEFAULT_DOCUMENT_TITLE;
   }, [selectedChannel]);
 
@@ -287,7 +287,7 @@ export function LiveTvPage({
     <div className="site-container space-y-8 md:space-y-10">
       <header>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-          Live Television
+          تلفزيون مباشر
         </h1>
       </header>
 
@@ -321,7 +321,7 @@ function LiveGuideLoadingState() {
   return (
     <div className="overflow-hidden rounded-[8px] border border-border bg-card/40 shadow-2xl shadow-black/35 backdrop-blur-md">
       <div className="flex aspect-video items-center justify-center bg-black text-sm text-muted-foreground">
-        Loading live channels...
+        جارٍ تحميل القنوات...
       </div>
     </div>
   );
@@ -337,7 +337,7 @@ function LiveGuideErrorState({
   return (
     <div className="overflow-hidden rounded-[8px] border border-border bg-card/40 p-8 text-center shadow-2xl shadow-black/35 backdrop-blur-md">
       <p className="text-sm text-muted-foreground">
-        Live channels are taking longer than usual to load.
+        القنوات المباشرة تستغرق وقتاً أطول من المعتاد.
       </p>
       <button
         type="button"
@@ -345,7 +345,7 @@ function LiveGuideErrorState({
         disabled={retrying}
         onClick={onRetry}
       >
-        {retrying ? "Retrying..." : "Try again"}
+        {retrying ? "جاري إعادة المحاولة..." : "حاول مجدداً"}
       </button>
     </div>
   );

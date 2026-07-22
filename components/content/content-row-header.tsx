@@ -20,7 +20,7 @@ export function ContentRowHeader({ title, href }: ContentRowHeaderProps) {
         className="group flex items-center gap-1 text-xs md:text-sm font-bold text-muted-foreground hover:text-primary transition-all duration-300 bg-white/5 hover:bg-primary/10 px-3 py-1.5 rounded-full border border-white/10 hover:border-primary/30"
       >
         <span>View all</span>
-        <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+        <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-focus-within:translate-x-0.5" />
       </Link>
     </div>
   );

@@ -17,7 +17,7 @@ export async function GET(
   }
 
   try {
-    const recommendations = await movieDb.tvRecommendations({ id });
+    const recommendations = await movieDb.tvRecommendations({ id, language: "ar-SA" });
 
     if (!recommendations || !recommendations.results) {
       return NextResponse.json(

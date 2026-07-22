@@ -336,7 +336,7 @@ function SearchExperience({
               Search
             </DialogTitle>
           )}
-          <DialogClose className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-muted-foreground transition-colors hover:border-white/15 hover:bg-white/[0.08] hover:text-white focus:outline-hidden focus:ring-1 focus:ring-white/20">
+          <DialogClose className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-muted-foreground transition-colors hover:border-white/15 hover:bg-white/[0.08] hover:text-white focus:outline-hidden focus:ring-1 focus:ring-white/20">
             <X className="size-4" />
             <span className="sr-only">Close search</span>
           </DialogClose>

@@ -26,7 +26,7 @@ export class Logger {
 export function validateEnv() {
   for (const varName of requiredEnvVars) {
     if (!process.env[varName]) {
-      throw new Error(`Missing required environment variable: ${varName}`);
+      console.warn(`Missing recommended environment variable: ${varName}`);
     }
   }
 }
@@ -35,7 +35,7 @@ export const logger = new Logger(LOGGER_TITLE);
 
 export const getCountryName = (regionCode: string): string => {
   try {
-    const name = new Intl.DisplayNames(["en"], { type: "region" }).of(
+    const name = new Intl.DisplayNames(["ar"], { type: "region" }).of(
       regionCode.toUpperCase(),
     );
     return name ?? regionCode;

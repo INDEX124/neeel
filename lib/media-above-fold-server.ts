@@ -9,6 +9,7 @@ import { selectPrimaryTrailerVideo } from "@/lib/select-primary-trailer-video";
 import { tmdbFetchInit } from "@/lib/tmdb-cache-policy";
 import type { GetImagesResponse, GetVideosResponse } from "@/tmdb/models";
 import type { Logo } from "@/lib/domain/typings";
+import { getTmdbLanguageCode } from "@/lib/i18n";
 import { cache } from "react";
 
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
@@ -48,11 +49,11 @@ type RawAboveFoldDetail = Record<string, unknown> & {
   };
 };
 
-function pickEnglishLogo(
+function pickArabicLogo(
   images: GetImagesResponse | undefined,
 ): Logo | undefined {
   const logos = images?.logos ?? [];
-  return (logos.find((logo) => logo.iso_639_1 === "en") ?? logos[0]) as
+  return (logos.find((logo) => logo.iso_639_1 === "ar" || logo.iso_639_1 === null) ?? logos.find((logo) => logo.iso_639_1 === "en") ?? logos[0]) as
     | Logo
     | undefined;
 }
@@ -91,7 +92,7 @@ function toAboveFoldDetail(
     overview: raw.overview,
     poster_path: raw.poster_path,
     backdrop_path: raw.backdrop_path,
-    logo: pickEnglishLogo(raw.images),
+    logo: pickArabicLogo(raw.images),
     release_date: raw.release_date,
     first_air_date: raw.first_air_date,
     runtime: raw.runtime,
@@ -118,28 +119,55 @@ export const getCachedMediaAboveFoldDetail = cache(
     mediaType: MediaAboveFoldType,
     id: string,
   ): Promise<MediaAboveFoldDetail | null> => {
+    const apiKey = process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error(
+        "❌ TMDB_API_KEY is not defined. Please check your .env.local file.",
+      );
+      return null;
+    }
+
     const append =
       mediaType === "movie"
         ? "images,videos,external_ids,release_dates"
         : "images,videos,external_ids,content_ratings";
     const url = new URL(`${TMDB_BASE_URL}/${mediaType}/${id}`);
-    url.searchParams.set("api_key", process.env.TMDB_API_KEY ?? "");
-    url.searchParams.set("language", "en-US");
+    url.searchParams.set("language", getTmdbLanguageCode());
     url.searchParams.set("append_to_response", append);
 
-    const response = await fetch(
-      url,
-      tmdbFetchInit({
-        endpoint: url.toString(),
-        params: url.searchParams,
-        revalidate: CACHE_REVALIDATE_SECONDS,
-      }),
-    );
-    if (!response.ok) {
+    try {
+      const response = await fetch(
+        url,
+        tmdbFetchInit({
+          endpoint: url.toString(),
+          params: url.searchParams,
+          revalidate: CACHE_REVALIDATE_SECONDS,
+          init: {
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+            },
+          },
+        }),
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error(
+          `TMDB API error for ${mediaType}/${id}:`,
+          response.status,
+          errorData,
+        );
+        return null;
+      }
+
+      return toAboveFoldDetail(await response.json(), mediaType);
+    } catch (error) {
+      console.error(
+        `Failed to fetch ${mediaType} details for ID ${id}:`,
+        error,
+      );
       return null;
     }
-
-    return toAboveFoldDetail(await response.json(), mediaType);
   },
 );
 

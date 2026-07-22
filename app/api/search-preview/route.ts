@@ -6,6 +6,7 @@ import {
   TmdbResponseSchema,
   TvShow,
 } from "@/lib/domain/typings";
+import { getLocaleFromCookie, getTmdbLanguageCode } from "@/lib/i18n";
 import { catalogCacheHeaders } from "@/lib/http-cache";
 import {
   isPremieredTvByDate,
@@ -31,9 +32,18 @@ export async function GET(request: Request) {
   }
 
   try {
-    const response = await fetch(
-      `https://api.themoviedb.org/3/search/multi?api_key=${apiKey}&query=${encodeURIComponent(query.trim())}&page=1&include_adult=false`,
-    );
+    const locale = getLocaleFromCookie(request.headers.get("cookie"));
+    const url = new URL("https://api.themoviedb.org/3/search/multi");
+    url.searchParams.set("language", getTmdbLanguageCode(locale));
+    url.searchParams.set("query", query.trim());
+    url.searchParams.set("page", "1");
+    url.searchParams.set("include_adult", "false");
+
+    const response = await fetch(url.toString(), {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
 
     if (!response.ok) {
       console.error(

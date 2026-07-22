@@ -77,7 +77,7 @@ export const MediaImages: React.FC<MediaImagesProps> = ({
                 fill
               />
 
-              <div className="overlay grid place-items-center opacity-0 transition group-hover:opacity-100">
+              <div className="overlay grid place-items-center opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
                 <Expand />
               </div>
             </div>
@@ -622,7 +622,7 @@ export const MediaShowcaseCard = ({
       ) : null}
 
       {backdropUrl && (
-        <div className="pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
+        <div className="pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20 group-focus-within:opacity-20">
           <Image
             src={backdropUrl}
             alt=""
@@ -633,27 +633,27 @@ export const MediaShowcaseCard = ({
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-background/95 via-background/40 to-transparent transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-background/95 via-background/40 to-transparent transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
 
       <div className="relative shrink-0">
         <div className="group relative overflow-hidden">
           <Poster
             posterPath={posterPath}
             title={title}
-            className="rounded-none transition-transform duration-500 group-hover:scale-[1.02]"
+            className="rounded-none transition-transform duration-500 group-hover:scale-[1.02] group-focus-within:scale-[1.02]"
           />
           {!isMobile ? (
             <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
               <NextLink
                 href={href}
-                className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
                 aria-label={`View ${title}`}
                 {...(isExternalHref
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
                 <LibIcons.play
-                  className="h-12 w-12 scale-75 text-primary-foreground drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100"
+                  className="h-12 w-12 scale-75 text-primary-foreground drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100 group-focus-within:scale-100"
                   strokeWidth={1.5}
                 />
               </NextLink>
@@ -666,7 +666,7 @@ export const MediaShowcaseCard = ({
                 "absolute z-30 transition-opacity duration-300",
                 isWatchlistCard
                   ? "bottom-2 left-2 right-2 opacity-100"
-                  : "top-3 right-3 opacity-0 group-hover:opacity-100",
+                  : "top-3 right-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
               )}
               onClick={(e) => {
                 e.stopPropagation();
@@ -731,7 +731,7 @@ export const MediaShowcaseCard = ({
           "relative z-30 flex grow flex-col justify-start transition-all duration-500",
           isWatchlistCard
             ? "pointer-events-none min-h-[7.25rem] bg-black/60 p-3"
-            : "pointer-events-none p-4 md:absolute md:bottom-0 md:left-0 md:right-0 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:bg-linear-to-t md:from-black/90 md:via-black/60 md:to-transparent md:backdrop-blur-[2px]",
+            : "pointer-events-none p-4 md:absolute md:bottom-0 md:left-0 md:right-0 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:bg-linear-to-t md:from-black/90 md:via-black/60 md:to-transparent md:backdrop-blur-[2px]",
         )}
       >
         <Info

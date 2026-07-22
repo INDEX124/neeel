@@ -72,13 +72,13 @@ export function FfsDashboard({ initialFlags }: FfsDashboardProps) {
       <div className="mx-auto max-w-5xl space-y-6 pb-24 pt-8">
         <header className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-widest text-primary/80">
-            Feature flags
+            أعلام الميزات
           </p>
           <h1 className="text-2xl font-semibold text-white">
-            NyumatFlix admin
+            مشرف Index
           </h1>
           <p className="text-sm text-white/55">
-            Global toggles apply to all users within ~30s (flag cache TTL).
+            المفاتيح العامة تطبق على جميع المستخدمين خلال ~30 ثانية.
           </p>
         </header>
 

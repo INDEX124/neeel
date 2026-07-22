@@ -56,7 +56,7 @@ export const TvHeroItem: React.FC<TvHeroItemProps> = async ({
   hideGenre,
 }) => {
   const item = await tmdb.tv.detail<WithImages>({ id, append: "images" });
-  const logo = item.images?.logos.find((logo) => logo.iso_639_1 === "en");
+  const logo = item.images?.logos.find((logo) => logo.iso_639_1 === "ar" || logo.iso_639_1 === null) ?? item.images?.logos.find((logo) => logo.iso_639_1 === "en");
 
   return (
     <div className="h-hero relative isolate" key={item.id}>

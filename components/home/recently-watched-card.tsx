@@ -41,7 +41,7 @@ export function RecentlyWatchedCard({ item }: RecentlyWatchedCardProps) {
           src={backdropUrl}
           alt={item.title}
           fill
-          className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105"
+          className="pointer-events-none object-cover transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
           sizes="(max-width: 768px) 85vw, 28vw"
           draggable={false}
         />
@@ -51,7 +51,7 @@ export function RecentlyWatchedCard({ item }: RecentlyWatchedCardProps) {
 
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/90 via-black/35 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-black/55 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 pb-5 sm:p-5 sm:pb-6">
         <div className="min-w-0 space-y-1.5">
@@ -115,12 +115,12 @@ export function RecentlyWatchedCard({ item }: RecentlyWatchedCardProps) {
       <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center">
         <Link
           href={item.href}
-          className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100"
+          className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
           aria-label={`Continue watching ${item.title}`}
           prefetch={false}
         >
           <Icons.play
-            className="size-10 scale-100 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 md:scale-75 md:group-hover:scale-100 sm:size-12"
+            className="size-10 scale-100 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 md:scale-75 md:group-hover:scale-100 md:group-focus-within:scale-100 sm:size-12"
             strokeWidth={1.5}
           />
         </Link>

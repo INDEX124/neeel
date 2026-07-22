@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FFS Admin | NyumatFlix",
+  title: "لوحة إدارة FFS | Index",
   robots: { index: false, follow: false },
 };
 

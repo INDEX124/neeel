@@ -152,7 +152,7 @@ export default async function TvShowsCatalogPage(props: PageProps) {
     });
     const providers = providerResponse.results ?? [];
 
-    const { genres } = await tmdb.genres.tv();
+    const { genres = [] } = await tmdb.genres.tv();
 
     if (layoutState.isResultsLayout || shows.length === 0) {
       return (
@@ -368,7 +368,7 @@ export default async function TvShowsCatalogPage(props: PageProps) {
     );
   }
 
-  const [catalogResponse, { genres }, providerResponse] = await Promise.all([
+  const [catalogResponse, { genres = [] }, providerResponse] = await Promise.all([
     view === "trending"
       ? tmdb.trending.tv({
           time: parseTrendingTime(sp.trending_time),

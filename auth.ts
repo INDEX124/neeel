@@ -22,7 +22,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   }),
   providers: [
     Resend({
-      apiKey: process.env.AUTH_RESEND_KEY,
+      apiKey: process.env.AUTH_RESEND_KEY || "",
       from: MAGIC_LINK_RESEND_FROM,
       sendVerificationRequest: async ({ identifier, url, provider, theme }) => {
         if (process.env.NODE_ENV === "development") {

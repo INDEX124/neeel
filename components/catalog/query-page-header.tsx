@@ -21,7 +21,7 @@ export const QueryPageHeader = ({
         <Link
           href={backHref}
           aria-label="Back to index"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-md transition hover:border-white/30 hover:bg-white/20 focus:outline-hidden focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-md transition hover:border-white/30 hover:bg-white/20 focus:outline-hidden focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent"
         >
           <ChevronLeft className="size-5" strokeWidth={2.5} />
         </Link>

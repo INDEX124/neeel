@@ -76,7 +76,7 @@ export async function generateMetadata({
     title,
     description:
       description ??
-      "Browse popular actors, directors, and creators on NyumatFlix.",
+      "تصفح الممثلين والمخرجين والمبدعين المشهورين على Index.",
     path: pages.people.popular.link,
   });
 }

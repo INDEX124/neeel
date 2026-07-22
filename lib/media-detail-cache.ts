@@ -1,6 +1,7 @@
 import { getCachedAnilistTvShowDetail } from "@/lib/anilist-tv-detail";
 import { isAnilistTvRouteId } from "@/lib/anilist-route-id";
 import { CACHE_REVALIDATE_SECONDS } from "@/lib/http-cache";
+import { getTmdbLanguageCode } from "@/lib/i18n";
 import { fetchTVShowDetails } from "@/lib/server/tvshow-api";
 import { LogoSchema, type MediaItem } from "@/lib/domain/typings";
 import { tmdbFetchInit } from "@/lib/tmdb-cache-policy";
@@ -27,13 +28,20 @@ const pickMovieCertification = (raw: ReleaseDatesAppend): string | null => {
   );
 };
 
-const pickEnglishLogo = (logos: unknown) => {
+const pickArabicLogo = (logos: unknown) => {
   if (!Array.isArray(logos) || logos.length === 0) {
     return undefined;
   }
 
   const selected =
     logos.find((logo) => {
+      return (
+        typeof logo === "object" &&
+        logo !== null &&
+        "iso_639_1" in logo &&
+        (logo.iso_639_1 === "ar" || logo.iso_639_1 === null)
+      );
+    }) ?? logos.find((logo) => {
       return (
         typeof logo === "object" &&
         logo !== null &&
@@ -51,29 +59,49 @@ const movieDetailFetchInit = (id: string, append: string) =>
     endpoint: `/movie/${id}`,
     params: { append_to_response: append },
     revalidate: CACHE_REVALIDATE_SECONDS,
+    init: {
+      headers: {
+        Authorization: `Bearer ${process.env.TMDB_API_KEY ?? ""}`,
+      },
+    },
   });
 
 export const getCachedMovieDetail = cache(
   async (id: string): Promise<MediaItem | null> => {
     try {
-      const baseUrl = `https://api.themoviedb.org/3/movie/${id}?api_key=${process.env.TMDB_API_KEY}&language=en-US`;
+      const apiKey = process.env.TMDB_API_KEY;
+      if (!apiKey) {
+        console.error(
+          "❌ TMDB_API_KEY is not defined. Please check your .env.local file.",
+        );
+        return null;
+      }
+
+      const baseUrl = new URL(`https://api.themoviedb.org/3/movie/${id}`);
+      baseUrl.searchParams.set("language", getTmdbLanguageCode());
 
       const [res1, res2, res3] = await Promise.all([
         fetch(
-          `${baseUrl}&append_to_response=keywords,external_ids,release_dates`,
+          `${baseUrl.toString()}&append_to_response=keywords,external_ids,release_dates`,
           movieDetailFetchInit(id, "keywords,external_ids,release_dates"),
         ),
         fetch(
-          `${baseUrl}&append_to_response=videos,images`,
+          `${baseUrl.toString()}&append_to_response=videos,images`,
           movieDetailFetchInit(id, "videos,images"),
         ),
         fetch(
-          `${baseUrl}&append_to_response=recommendations,similar,reviews`,
+          `${baseUrl.toString()}&append_to_response=recommendations,similar,reviews`,
           movieDetailFetchInit(id, "recommendations,similar,reviews"),
         ),
       ]);
 
       if (!res1.ok || !res2.ok || !res3.ok) {
+        console.error(
+          `TMDB API error for movie/${id}: responses not ok`,
+          res1.status,
+          res2.status,
+          res3.status,
+        );
         return null;
       }
 
@@ -92,11 +120,12 @@ export const getCachedMovieDetail = cache(
           cast: [],
           crew: [],
         },
-        logo: pickEnglishLogo(data2.images?.logos),
+        logo: pickArabicLogo(data2.images?.logos),
       };
 
       return data;
-    } catch {
+    } catch (error) {
+      console.error(`Failed to fetch movie details for ID ${id}:`, error);
       return null;
     }
   },

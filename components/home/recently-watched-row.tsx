@@ -3,6 +3,7 @@
 import { RecentlyWatchedRowFallback } from "@/components/catalog/catalog-suspense-fallbacks";
 import { RecentlyWatchedCard } from "@/components/home/recently-watched-card";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import {
   Carousel,
   CarouselApi,
@@ -59,7 +60,7 @@ export function RecentlyWatchedRow({ scope = "all" }: RecentlyWatchedRowProps) {
 
   return (
     <section
-      aria-label="Continue watching"
+      aria-label={t("home.continueWatching")}
       className="animate-in fade-in slide-in-from-bottom-1 duration-500 fill-mode-both"
     >
       <Carousel
@@ -73,7 +74,7 @@ export function RecentlyWatchedRow({ scope = "all" }: RecentlyWatchedRowProps) {
         <div className="mb-4 flex items-center justify-between gap-3 rounded-md p-2 pr-3 md:justify-start md:gap-4 md:pr-4">
           <div className="min-w-0 flex-1 md:mr-32">
             <h2 className="truncate text-lg font-medium md:text-base">
-              Continue Watching
+              {t("home.continueWatching")}
             </h2>
           </div>
 
@@ -86,7 +87,7 @@ export function RecentlyWatchedRow({ scope = "all" }: RecentlyWatchedRowProps) {
               )}
               prefetch={false}
             >
-              Watchlist
+              {t("common.watchlist")}
             </Link>
           ) : null}
 
@@ -116,10 +117,11 @@ export function RecentlyWatchedRow({ scope = "all" }: RecentlyWatchedRowProps) {
               onClick={() => api?.scrollPrev()}
               size="sm"
               variant="outline"
-              aria-label="Previous page of continue watching"
+              aria-label={t("common.previousPageOf") + " " + t("home.continueWatching")}
+
             >
               <ArrowLeft className="size-3" />
-              <span className="sr-only">Previous page</span>
+              <span className="sr-only">{t("common.previousPage")}</span>
             </Button>
             <Button
               type="button"
@@ -127,10 +129,11 @@ export function RecentlyWatchedRow({ scope = "all" }: RecentlyWatchedRowProps) {
               onClick={() => api?.scrollNext()}
               size="sm"
               variant="outline"
-              aria-label="Next page of continue watching"
+              aria-label={t("common.nextPageOf") + " " + t("home.continueWatching")}
+
             >
               <ArrowRight className="size-3" />
-              <span className="sr-only">Next page</span>
+              <span className="sr-only">{t("common.nextPage")}</span>
             </Button>
           </div>
         </div>

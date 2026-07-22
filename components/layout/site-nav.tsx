@@ -12,12 +12,12 @@ const SiteNav = () => {
       >
         <Image
           src="/logo.svg"
-          alt="NyumatFlix"
+          alt="Index"
           width={28}
           height={28}
           className="size-7 shrink-0"
         />
-        <span className="sr-only">NyumatFlix</span>
+        <span className="sr-only">Index</span>
       </Link>
     </div>
   );

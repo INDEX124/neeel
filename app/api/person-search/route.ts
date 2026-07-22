@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
+import { getLocaleFromCookie, getTmdbLanguageCode } from "@/lib/i18n";
 
 interface KnownForItem {
   id: number;
@@ -79,14 +80,18 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const locale = getLocaleFromCookie(request.headers.get("cookie"));
     const url = new URL("https://api.themoviedb.org/3/search/person");
-    url.searchParams.append("api_key", apiKey);
     url.searchParams.append("query", query);
     url.searchParams.append("page", page);
     url.searchParams.append("include_adult", "false");
-    url.searchParams.append("language", "en-US");
+    url.searchParams.append("language", getTmdbLanguageCode(locale));
 
-    const response = await fetch(url.toString());
+    const response = await fetch(url.toString(), {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
 
     if (!response.ok) {
       console.error(`TMDB API error (person search): ${response.status}`);

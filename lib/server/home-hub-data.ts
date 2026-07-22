@@ -41,7 +41,7 @@ export type HomeTvItem = TvShow & { media_type: "tv" };
 export const getHomeTrendingMovies = cache(
   async (): Promise<HomeMovieItem[]> => {
     const { movie: baseMovieDiscover } = getDiscoverBases();
-    const { results: moviesRaw } = await tmdb.discover.movie({
+    const { results: moviesRaw = [] } = await tmdb.discover.movie({
       ...baseMovieDiscover,
       page: "1",
       sort_by: "popularity.desc",
@@ -88,7 +88,7 @@ export const getHomePopularMovies = cache(
 
 export const getHomeTrendingTv = cache(async (): Promise<HomeTvItem[]> => {
   const { tv: baseTvDiscover } = getDiscoverBases();
-  const { results: tvShowsRaw } = await tmdb.discover.tv({
+  const { results: tvShowsRaw = [] } = await tmdb.discover.tv({
     ...baseTvDiscover,
     page: "1",
     sort_by: "popularity.desc",

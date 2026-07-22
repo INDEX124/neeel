@@ -24,10 +24,10 @@ const showOnboardingSkipToast = () => {
           </div>
           <div className="min-w-0 flex-1 pr-7">
             <p className="text-sm font-semibold leading-5 text-zinc-50">
-              Skipped for now
+               تم التخطي
             </p>
             <p className="mt-1 text-sm leading-5 text-zinc-400">
-              The next time you open NyumatFlix, we'll ask you again.
+              في المرة القادمة التي تفتح فيها Index، سنسألك مجدداً.
             </p>
           </div>
           <button
@@ -76,7 +76,7 @@ export const OnboardingDialog = ({
               <div className="flex size-11 items-center justify-center rounded-xl bg-white/8">
                 <Image
                   src="/logo.svg"
-                  alt="NyumatFlix"
+                  alt="Index"
                   width={30}
                   height={30}
                   className="size-[30px]"
@@ -85,7 +85,7 @@ export const OnboardingDialog = ({
             </div>
             <div className="mx-auto max-w-sm space-y-3">
               <DialogTitle className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                Welcome to NyumatFlix
+                مرحباً بك في Index
               </DialogTitle>
             </div>
           </DialogHeader>
@@ -102,7 +102,7 @@ export const OnboardingDialog = ({
 
             try {
               await handleSubmit(e, () => {
-                toast.success("Welcome to NyumatFlix!");
+                toast.success("مرحباً بك في Index!");
                 completeAndRedirect();
               });
             } catch (error) {
@@ -121,14 +121,14 @@ export const OnboardingDialog = ({
               htmlFor="name"
               className="mb-3 block text-sm font-medium text-zinc-200"
             >
-              Display name
+              اسم العرض
             </Label>
             <div className="relative flex h-12 items-center rounded-xl border border-white/12 bg-black/30 px-3 transition-colors focus-within:border-sky-300/45 focus-within:ring-2 focus-within:ring-sky-300/20">
               <User className="mr-2.5 size-4 shrink-0 text-zinc-500" />
               <input
                 id="name"
                 type="text"
-                placeholder="What should we call you?"
+                placeholder="ماذا تريد أن نناديك؟"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="h-full min-w-0 flex-1 appearance-none border-0 bg-transparent px-0 py-0 text-base text-white shadow-none outline-none ring-0 placeholder:text-zinc-600 focus:border-0 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60"
@@ -138,7 +138,7 @@ export const OnboardingDialog = ({
               />
             </div>
             <p className="mt-3 text-xs leading-5 text-zinc-500">
-              This can't be changed later, so choose wisely.
+              لا يمكن تغيير هذا لاحقاً، فاختر بحكمة.
             </p>
           </div>
 
@@ -155,7 +155,7 @@ export const OnboardingDialog = ({
               variant="ghost"
               className="h-11 w-full rounded-xl px-5 text-zinc-300 shadow-none hover:bg-white/8 hover:text-white sm:w-auto"
             >
-              Skip for now
+              تخط الآن
             </Button>
             <Button
               type="submit"
@@ -165,10 +165,10 @@ export const OnboardingDialog = ({
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 size-4 animate-spin" />
-                  Saving...
+                  جارٍ الحفظ...
                 </>
               ) : (
-                "Continue"
+                "متابعة"
               )}
             </Button>
           </DialogFooter>

@@ -192,9 +192,20 @@ async function fetchTmdbShow(showId: number): Promise<TmdbShow | null> {
     return cached as TmdbShow;
 
   try {
-    const response = await fetch(
-      `https://api.themoviedb.org/3/tv/${showId}?api_key=${process.env.TMDB_API_KEY}&language=en-US`,
-    );
+    const apiKey = process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error("TMDB_API_KEY is not defined");
+      return null;
+    }
+
+    const url = new URL(`https://api.themoviedb.org/3/tv/${showId}`);
+    url.searchParams.set("language", "ar-SA");
+
+    const response = await fetch(url.toString(), {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`TMDB API error: ${response.status}`);
@@ -225,10 +236,23 @@ async function fetchTmdbSeason(
     return cached as TmdbSeason;
 
   try {
-    const response = await fetch(
-      `https://api.themoviedb.org/3/tv/${showId}/season/${seasonNumber}?api_key=${process.env.TMDB_API_KEY}&language=en-US`,
-      { cache: "no-store" },
+    const apiKey = process.env.TMDB_API_KEY;
+    if (!apiKey) {
+      console.error("TMDB_API_KEY is not defined");
+      return null;
+    }
+
+    const url = new URL(
+      `https://api.themoviedb.org/3/tv/${showId}/season/${seasonNumber}`,
     );
+    url.searchParams.set("language", "ar-SA");
+
+    const response = await fetch(url.toString(), {
+      cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`TMDB API error: ${response.status}`);

@@ -83,7 +83,7 @@ export function PosterCard({
   const playControl = isExternalHref(link) ? (
     <a
       href={link}
-      className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       aria-label={`View ${title}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -92,7 +92,7 @@ export function PosterCard({
     >
       <Icons.play
         className={cn(
-          "scale-75 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100",
+          "scale-75 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100 group-focus-within:scale-100",
           minimal ? "h-10 w-10" : "h-8 w-8",
         )}
         strokeWidth={1.5}
@@ -101,14 +101,14 @@ export function PosterCard({
   ) : (
     <Link
       href={link}
-      className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      className="pointer-events-auto flex size-20 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       aria-label={`View ${title}`}
       onFocus={handleIntent}
       onPointerEnter={handleIntent}
     >
       <Icons.play
         className={cn(
-          "scale-75 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100",
+          "scale-75 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-100 group-focus-within:scale-100",
           minimal ? "h-10 w-10" : "h-8 w-8",
         )}
         strokeWidth={1.5}
@@ -120,14 +120,14 @@ export function PosterCard({
     return (
       <Card
         className={cn(
-          "group relative aspect-2/3 cursor-grab select-none overflow-hidden border-0 bg-card/40 shadow-xl backdrop-blur-md transition-all duration-300 active:cursor-grabbing",
+          "tv-card group relative aspect-2/3 cursor-grab select-none overflow-hidden border-0 bg-card/40 shadow-xl backdrop-blur-md transition-all duration-300 active:cursor-grabbing",
         )}
         onPointerEnter={handleIntent}
         onPointerLeave={cancelPrefetch}
         onTouchStart={prefetch}
       >
         {backdropUrl && (
-          <div className="pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
+          <div className="pointer-events-none absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20 group-focus-within:opacity-20">
             <Image
               src={backdropUrl}
               alt=""
@@ -142,7 +142,7 @@ export function PosterCard({
           <Poster
             posterPath={posterPath}
             title={title}
-            className="h-full rounded-none transition-transform duration-500 group-hover:scale-[1.05]"
+            className="h-full rounded-none transition-transform duration-500 group-hover:scale-[1.05] group-focus-within:scale-[1.05]"
           />
           {isInteractive ? (
             <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
@@ -158,7 +158,7 @@ export function PosterCard({
   return (
     <div
       className={cn(
-        "group relative cursor-grab select-none overflow-hidden rounded-[28px] border border-white/12 bg-card/40 shadow-xl backdrop-blur-md active:cursor-grabbing",
+        "tv-card group relative cursor-grab select-none overflow-hidden rounded-[28px] border border-white/12 bg-card/40 shadow-xl backdrop-blur-md active:cursor-grabbing",
         isInteractive && "transition-all duration-300 hover:border-primary/50",
       )}
       style={{ aspectRatio: "2 / 3" }}
@@ -171,7 +171,7 @@ export function PosterCard({
           className={cn(
             "pointer-events-none absolute inset-0 opacity-10",
             isInteractive &&
-              "transition-opacity duration-500 group-hover:opacity-20",
+              "transition-opacity duration-500 group-hover:opacity-20 group-focus-within:opacity-20",
           )}
         >
           <Image
@@ -187,7 +187,7 @@ export function PosterCard({
         className={cn(
           "pointer-events-none absolute inset-0 z-10 rounded-[28px] bg-linear-to-t from-background/95 via-background/40 to-transparent",
           isInteractive
-            ? "transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100"
+            ? "transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
             : "opacity-0",
         )}
       />
@@ -198,7 +198,7 @@ export function PosterCard({
         className={cn(
           "absolute inset-0 z-0 rounded-[28px]",
           isInteractive &&
-            "transition-transform duration-500 group-hover:scale-[1.05]",
+            "transition-transform duration-500 group-hover:scale-[1.05] group-focus-within:scale-[1.05]",
         )}
       />
 
@@ -212,9 +212,9 @@ export function PosterCard({
 
       <div
         className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center p-3 text-center",
+            "pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center p-3 text-center",
           isInteractive &&
-            "transition-all duration-500 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:bg-linear-to-t md:from-black/90 md:via-black/60 md:to-transparent md:backdrop-blur-[2px]",
+            "transition-all duration-500 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:bg-linear-to-t md:from-black/90 md:via-black/60 md:to-transparent md:backdrop-blur-[2px]",
         )}
       >
         {item.logo?.file_path || title ? (

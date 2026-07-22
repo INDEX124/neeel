@@ -22,9 +22,9 @@ export function AuthTogglesPanel({ flags, onChange }: AuthTogglesPanelProps) {
   return (
     <Card className="border-white/10 bg-black/40">
       <CardHeader>
-        <CardTitle className="text-lg">Auth</CardTitle>
+        <CardTitle className="text-lg">المصادقة</CardTitle>
         <CardDescription>
-          Sign-in and signup controls for nyumatflix.com.
+          ضوابط تسجيل الدخول والاشتراك في Index.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">

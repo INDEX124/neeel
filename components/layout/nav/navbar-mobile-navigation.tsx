@@ -33,6 +33,7 @@ import {
   isCurrentHref,
   isInNavGroup,
   toTitleCase,
+  translateNavTitle,
 } from "@/lib/nav/browse";
 import { cn } from "@/lib/utils";
 import {
@@ -65,6 +66,7 @@ import {
   navbarActionButtonClassName,
   navbarActionIconClassName,
 } from "./navbar-action-button";
+import { t } from "@/lib/i18n";
 
 interface NavbarMobileNavigationProps {
   children: React.ReactNode;
@@ -131,15 +133,15 @@ export const NavbarMobileNavigation = ({
       const response = await fetch("/api/user", { method: "DELETE" });
 
       if (!response.ok) {
-        throw new Error("Failed to delete account");
+        throw new Error(t("common.failedDeleteAccount"));
       }
 
-      toast.success("Account deleted");
+      toast.success(t("common.accountDeleted"));
       setOpen(false);
       await signOut({ callbackUrl: "/" });
     } catch (error) {
       console.error("Error deleting account:", error);
-      toast.error("Failed to delete account");
+      toast.error(t("common.failedDeleteAccount"));
       setIsDeletingAccount(false);
     }
   };
@@ -173,7 +175,7 @@ export const NavbarMobileNavigation = ({
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Toggle navigation menu"
+          aria-label={t("common.openMenu")}
           className={cn(navbarActionButtonClassName, triggerClassName)}
         >
           <Menu className={navbarActionIconClassName} strokeWidth={1.75} />
@@ -190,7 +192,7 @@ export const NavbarMobileNavigation = ({
             ref={menuTriggerRef}
             variant="ghost"
             size="icon"
-            aria-label="Toggle navigation menu"
+            aria-label={t("common.openMenu")}
             className={cn(navbarActionButtonClassName, triggerClassName)}
           >
             <Menu className={navbarActionIconClassName} strokeWidth={1.75} />
@@ -224,7 +226,7 @@ export const NavbarMobileNavigation = ({
                 />
               </Link>
               <SheetTitle className="text-left text-lg font-semibold tracking-tight text-white">
-                NyumatFlix
+                Index
               </SheetTitle>
             </div>
           </SheetHeader>
@@ -246,7 +248,7 @@ export const NavbarMobileNavigation = ({
 
               <section className="space-y-3">
                 <div className="flex items-center justify-between px-1">
-                  <p className="text-sm font-medium text-white/70">Browse</p>
+                  <p className="text-sm font-medium text-white/70">{t("nav.browse")}</p>
                   {detailItem ? (
                     <button
                       type="button"
@@ -254,7 +256,7 @@ export const NavbarMobileNavigation = ({
                       className="inline-flex items-center gap-1 text-xs font-medium text-primary transition hover:text-primary/80"
                     >
                       <ChevronLeft className="size-3.5" strokeWidth={1.75} />
-                      Back
+                      {t("nav.back")}
                     </button>
                   ) : null}
                 </div>
@@ -293,7 +295,7 @@ export const NavbarMobileNavigation = ({
                   )}
                 >
                   <LogOut className="size-4" />
-                  Sign out
+                  {t("nav.signOut")}
                 </button>
                 <button
                   type="button"
@@ -304,13 +306,13 @@ export const NavbarMobileNavigation = ({
                   )}
                 >
                   <Trash2 className="size-4" />
-                  Delete account
+                  {t("common.deleteAccount")}
                 </button>
               </div>
             ) : authEnabled ? (
               <Button asChild variant="chrome" className="w-full gap-2">
                 <Link href="/login" onClick={handleLinkClick}>
-                  Sign in
+                  {t("nav.signIn")}
                   <LogIn className="size-4 shrink-0" />
                 </Link>
               </Button>
@@ -327,15 +329,14 @@ export const NavbarMobileNavigation = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogTitle>{t("common.accountDeleteQuestion")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes your account and watchlist. This action
-              cannot be undone.
+              {t("common.accountDeleteWarning")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeletingAccount}>
-              Cancel
+              {t("common.cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
               className="bg-red-500 text-white hover:bg-red-600 focus:ring-red-500"
@@ -348,7 +349,7 @@ export const NavbarMobileNavigation = ({
               {isDeletingAccount && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Delete account
+              {t("common.deleteAccount")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -388,7 +389,7 @@ const LoggedInProfileCard = ({
         </Avatar>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-white">
-            {userName || "Your account"}
+            {userName || t("common.yourAccount")}
           </p>
           <p className="truncate text-xs text-white/60">{userEmail}</p>
         </div>
@@ -397,17 +398,17 @@ const LoggedInProfileCard = ({
 
     <div className="grid grid-cols-3 gap-2 px-3 py-3">
       <WatchlistStat
-        label="Watching"
+        label={t("common.watching")}
         value={watchlistSummary?.watching}
         isLoading={isWatchlistLoading}
       />
       <WatchlistStat
-        label="Waiting"
+        label={t("common.waiting")}
         value={watchlistSummary?.waiting}
         isLoading={isWatchlistLoading}
       />
       <WatchlistStat
-        label="Finished"
+        label={t("common.finished")}
         value={watchlistSummary?.finished}
         isLoading={isWatchlistLoading}
       />
@@ -420,7 +421,7 @@ const LoggedInProfileCard = ({
     >
       <span className="inline-flex items-center gap-2">
         <List className="size-4 text-primary" />
-        My Watchlist
+        {t("common.watchlist")}
         {!isWatchlistLoading && watchlistSummary ? (
           <span className="rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-xs text-white/70">
             {watchlistSummary.total}
@@ -493,7 +494,7 @@ const MobileBrowseRoot = ({
               ) : null}
             </div>
             <span className="text-sm font-medium text-white">
-              {toTitleCase(item.title)}
+              {translateNavTitle(item.title)}
             </span>
           </Link>
         );
@@ -512,13 +513,13 @@ const MobileBrowseRoot = ({
               <Check className="size-4" strokeWidth={1.75} />
             ) : (
               <ChevronRight
-                className="size-4 opacity-55 transition group-hover:translate-x-0.5 group-hover:opacity-90"
+                className="size-4 opacity-55 transition group-hover:translate-x-0.5 group-focus-within:translate-x-0.5 group-hover:opacity-90 group-focus-within:opacity-90"
                 strokeWidth={1.75}
               />
             )}
           </div>
           <span className="text-sm font-medium text-white">
-            {toTitleCase(item.title)}
+            {translateNavTitle(item.title)}
           </span>
         </button>
       );
@@ -551,7 +552,7 @@ const MobileBrowseDetail = ({
           <Icon className="size-4" strokeWidth={1.65} />
         </span>
         <p className="text-sm font-semibold text-white">
-          {toTitleCase(item.title)}
+          {translateNavTitle(item.title)}
         </p>
       </div>
 

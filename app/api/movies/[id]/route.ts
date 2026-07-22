@@ -1,6 +1,7 @@
 import { catalogCacheHeaders } from "@/lib/http-cache";
 import { NextResponse } from "next/server";
 import { movieDb } from "@/lib/constants";
+import { getLocaleFromCookie, getTmdbLanguageCode } from "@/lib/i18n";
 
 export async function GET(
   request: Request,
@@ -17,7 +18,11 @@ export async function GET(
   }
 
   try {
-    const movieDetails = await movieDb.movieInfo({ id });
+    const locale = getLocaleFromCookie(request.headers.get("cookie"));
+    const movieDetails = await movieDb.movieInfo({
+      id,
+      language: getTmdbLanguageCode(locale),
+    });
 
     if (!movieDetails) {
       return NextResponse.json({ error: "Movie not found" }, { status: 404 });

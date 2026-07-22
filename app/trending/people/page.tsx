@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildCatalogMetadata({
     title: pages.trending.people.title,
     description:
-      "Browse trending actors, directors, and creators on NyumatFlix.",
+      "تصفح الممثلين والمخرجين والمبدعين الرائجين على Index.",
     path: pages.trending.people.link,
   });
 }

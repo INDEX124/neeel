@@ -31,7 +31,7 @@ type TmdbFindResponse = {
 };
 
 const selectLogo = (logos: Image[] | undefined) =>
-  logos?.find((logo) => logo.iso_639_1 === "en") ?? logos?.[0];
+  logos?.find((logo) => logo.iso_639_1 === "ar" || logo.iso_639_1 === null) ?? logos?.find((logo) => logo.iso_639_1 === "en") ?? logos?.[0];
 
 const withFallbackMeta = (
   item: MediaItem,

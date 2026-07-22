@@ -15,12 +15,14 @@ import type { Session } from "next-auth";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { BackButton } from "../../ui/back-button";
+import { t } from "@/lib/i18n";
 import {
   navMobileMenuClassName,
   navbarActionButtonClassName,
   navbarActionIconClassName,
 } from "./navbar-action-button";
 import { NavbarAuth } from "./navbar-auth";
+import { LocaleSwitcher } from "./locale-switcher";
 import { NavbarMobileNavigation } from "./navbar-mobile-navigation";
 import { UserAvatar } from "./user-avatar";
 
@@ -111,11 +113,12 @@ export const NavbarClient = ({ session }: NavbarClientProps) => {
           <Suspense fallback={null}>
             <SiteNavDesktop triggerClassName={navbarActionButtonClassName} />
           </Suspense>
+          <LocaleSwitcher />
           <Button
             variant="ghost"
             size="icon"
             className={cn(navbarActionButtonClassName, "hidden md:inline-flex")}
-            aria-label="Search"
+            aria-label={t("nav.search")}
             onClick={() => setIsSearchOpen(true)}
           >
             <Search className={navbarActionIconClassName} strokeWidth={1.75} />
@@ -197,7 +200,7 @@ const DetailPageActions = ({
             detailNavbarActionButtonClassName,
             "shrink-0",
           )}
-          aria-label="Go back"
+          aria-label={t("nav.back")}
           onClick={handleBack}
         >
           <ChevronLeft className="size-6" strokeWidth={2.5} />
@@ -212,6 +215,7 @@ const DetailPageActions = ({
               )}
             />
           </Suspense>
+          <LocaleSwitcher className={detailNavbarActionButtonClassName} />
           <Button
             variant="ghost"
             size="icon"
@@ -219,7 +223,7 @@ const DetailPageActions = ({
               navbarActionButtonClassName,
               detailNavbarActionButtonClassName,
             )}
-            aria-label="Search"
+            aria-label={t("nav.search")}
             onClick={() => setIsSearchOpen(true)}
           >
             <Search className={navbarActionIconClassName} strokeWidth={1.75} />
@@ -252,7 +256,7 @@ const DetailPageActions = ({
                 detailNavbarActionButtonClassName,
               )}
             >
-              <Link href="/login" aria-label="Sign in">
+              <Link href="/login" aria-label={t("nav.signIn")}>
                 <UserRound
                   className={navbarActionIconClassName}
                   strokeWidth={1.75}

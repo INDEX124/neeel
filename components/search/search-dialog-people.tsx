@@ -176,10 +176,10 @@ export function SearchDialogPeople({
               <PersonCollage
                 knownFor={person.known_for}
                 profilePath={person.profile_path}
-                className="transition-transform duration-300 group-hover:scale-[1.03]"
+                className="transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
               />
             </div>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground/90 transition-colors group-hover:text-primary">
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground/90 transition-colors group-hover:text-primary group-focus-within:text-primary">
               {person.name}
             </span>
           </button>

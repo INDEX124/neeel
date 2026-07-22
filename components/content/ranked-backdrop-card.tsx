@@ -48,7 +48,7 @@ export const RankedBackdropCard = ({ item, rank }: RankedBackdropCardProps) => {
           src={backdropUrl}
           alt={displayTitle || "Backdrop"}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
       ) : (
@@ -56,7 +56,7 @@ export const RankedBackdropCard = ({ item, rank }: RankedBackdropCardProps) => {
       )}
       <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
       <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent" />
-      <div className="absolute inset-0 bg-black/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-black/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
 
       <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-6 z-10">
         <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
@@ -98,7 +98,7 @@ export const RankedBackdropCard = ({ item, rank }: RankedBackdropCardProps) => {
         </div>
       </div>
 
-      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-20">
+      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none z-20">
         <Icons.play className="w-10 h-10 sm:w-12 sm:h-12 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" />
       </div>
       <Link

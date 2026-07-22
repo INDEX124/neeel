@@ -4,6 +4,7 @@ import { MovieHero } from "@/components/movie/movie-server";
 import { TrendCarousel } from "@/components/trend/trend-client";
 import { TvHero } from "@/components/tv/tv-server";
 import { pages } from "@/config/pages";
+import { t } from "@/lib/i18n";
 import { enrichAboveFoldMediaItemsWithLogos } from "@/lib/server/actions";
 import { getHomeCollections } from "@/lib/server/home-collections-data";
 import {
@@ -22,7 +23,7 @@ export async function HomeFeaturedMovie() {
     <ContentReveal>
       <MovieHero
         movies={movies.slice(0, 1)}
-        label="Trending now"
+        label={t("home.featured")}
         priority
         pick="first"
         hideGenre
@@ -43,7 +44,7 @@ export async function HomeTrendingMoviesCarousel() {
     <ContentReveal>
       <TrendCarousel
         type="movie"
-        title="Trending Movies"
+        title={t("home.trendingMovies")}
         link={pages.trending.movie.link}
         items={items}
       />
@@ -59,7 +60,7 @@ export async function HomeTrendingMovieHeroes() {
       <div className="grid gap-4 md:grid-cols-2">
         <MovieHero
           movies={movies.slice(1, 3)}
-          label="Trending now"
+          label={t("home.featured")}
           count={2}
           pick="first"
           hideGenre
@@ -86,7 +87,7 @@ export async function HomeCollectionsSection() {
       <section className="space-y-6 md:space-y-8">
         <div className="space-y-1 px-1">
           <h2 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
-            Collections
+            {t("home.collections")}
           </h2>
         </div>
 
@@ -117,7 +118,7 @@ export async function HomePopularMoviesCarousel() {
     <ContentReveal>
       <TrendCarousel
         type="movie"
-        title="Popular Movies"
+        title={t("home.popularMovies")}
         link={pages.movie.popular.link}
         items={items}
       />
@@ -133,7 +134,7 @@ export async function HomeTrendingTvHeroes() {
       <div className="grid gap-4 md:grid-cols-2">
         <TvHero
           tvShows={tvShows.slice(0, 2)}
-          label="Trending now"
+          label={t("home.featured")}
           count={2}
           pick="first"
           hideGenre
@@ -155,7 +156,7 @@ export async function HomeTrendingTvCarousel() {
     <ContentReveal>
       <TrendCarousel
         type="tv"
-        title="Trending TV"
+        title={t("home.trendingTv")}
         link={pages.trending.tv.link}
         items={items}
       />
@@ -171,7 +172,7 @@ export async function HomePopularMovieHeroes() {
       <div className="grid gap-4 md:grid-cols-2">
         <MovieHero
           movies={popularMovies.slice(0, 2)}
-          label="Popular now"
+          label={t("home.popularNow")}
           count={2}
           pick="first"
           hideGenre
@@ -193,7 +194,7 @@ export async function HomePopularTvCarousel() {
     <ContentReveal>
       <TrendCarousel
         type="tv"
-        title="Popular TV"
+        title={t("home.popularTv")}
         link={pages.tv.popular.link}
         items={items}
       />
@@ -209,7 +210,7 @@ export async function HomePopularTvHeroes() {
       <div className="grid gap-4 md:grid-cols-2">
         <TvHero
           tvShows={popularTv.slice(0, 2)}
-          label="Popular now"
+          label={t("home.popularNow")}
           count={2}
           pick="first"
           hideGenre

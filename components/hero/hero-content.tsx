@@ -301,7 +301,7 @@ export function HeroContent({
             >
               <X
                 size={20}
-                className="sm:w-6 sm:h-6 transition-transform duration-200 group-hover:rotate-90"
+                className="sm:w-6 sm:h-6 transition-transform duration-200 group-hover:rotate-90 group-focus-within:rotate-90"
                 strokeWidth={2.5}
               />
             </button>

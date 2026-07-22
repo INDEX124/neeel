@@ -92,7 +92,7 @@ export function LiveTvPlayer({
               {playUrl ? (
                 <MediaPlayer
                   key={playerKey}
-                  className="nyumat-live-player h-full w-full"
+                  className="index-live-player h-full w-full"
                   src={playUrl}
                   title={selectedChannel?.name}
                   poster={poster ?? undefined}
@@ -111,7 +111,7 @@ export function LiveTvPlayer({
                 </MediaPlayer>
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-                  Select a channel
+                  اختر قناة
                 </div>
               )}
             </div>

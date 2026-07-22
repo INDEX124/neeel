@@ -9,6 +9,8 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { t } from "@/lib/i18n";
+import type { Locale } from "@/lib/constants";
 
 export const parentIcons: Record<string, LucideIcon> = {
   Movies: Clapperboard,
@@ -40,15 +42,48 @@ export const getHrefParts = (href: string) => {
   };
 };
 
+const navTitleToKey = (title: string): string => {
+  const map: Record<string, string> = {
+    Movies: "nav.movies",
+    "TV Shows": "nav.tvShows",
+    People: "nav.people",
+    Trending: "nav.trending",
+    Anime: "nav.anime",
+    "Live TV": "nav.liveTv",
+    All: "nav.all",
+    Discover: "nav.discover",
+    Popular: "nav.popular",
+    "Top Rated": "nav.topRated",
+    "Now Playing": "nav.nowPlaying",
+    Upcoming: "nav.upcoming",
+    "Airing Today": "nav.airingToday",
+    "On The Air": "nav.onTheAir",
+    Search: "nav.search",
+    "Popular actors": "nav.popularActors",
+    "Popular actresses": "nav.popularActresses",
+    "Popular directors": "nav.popularDirectors",
+    Hub: "nav.hub",
+    "Trending Anime": "nav.trendingMovies",
+    "Popular Anime": "nav.popular",
+    "Top Rated Anime": "nav.topRated",
+    "Releasing Anime": "nav.upcoming",
+    "Action Anime": "nav.anime",
+    "Romance Anime": "nav.anime",
+  };
+  return map[title] ?? title;
+};
+
+export const translateNavTitle = (title: string) => t(navTitleToKey(title) as any);
+
 export const getBrowseLinkLabel = (
   item: NavItem,
   child: Pick<NavItem, "href" | "title">,
 ) => {
   if (child.href === item.href || child.title === "Discover") {
-    return "All";
+    return t("nav.all");
   }
 
-  return toTitleCase(child.title);
+  return translateNavTitle(child.title);
 };
 
 export const hasBrowseSubmenu = (item: NavItem) =>

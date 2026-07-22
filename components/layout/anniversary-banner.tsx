@@ -7,10 +7,10 @@ import { ChevronRight, Film, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const OLD_ANNOUNCEMENT_BANNER_STORAGE_KEY = "nyumatflix-announcement-banner-v1";
+const OLD_ANNOUNCEMENT_BANNER_STORAGE_KEY = "index-announcement-banner-v1";
 const PREVIOUS_ANNOUNCEMENT_BANNER_STORAGE_KEY =
-  "nyumatflix-announcement-banner-v2";
-const ANNOUNCEMENT_BANNER_STORAGE_KEY = "nyumatflix-announcement-banner-v3";
+  "index-announcement-banner-v2";
+const ANNOUNCEMENT_BANNER_STORAGE_KEY = "index-announcement-banner-v3";
 
 interface AnniversaryBannerProps {
   className?: string;
@@ -53,14 +53,14 @@ export function AnniversaryBanner({ className }: AnniversaryBannerProps) {
             <span aria-hidden />
             <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center text-sm font-semibold leading-snug text-zinc-100 sm:text-base">
               <span className="text-zinc-200">
-                We&apos;re now 100% ad-free!
+                نحن الآن خالون من الإعلانات 100%!
               </span>
               <Film className="size-4 text-zinc-400 rotate-6" aria-hidden />
               <Link
                 href="/ad-free"
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950 ring-1 ring-zinc-300/70 transition hover:bg-white hover:text-black sm:text-sm"
               >
-                <span>Learn More</span>
+                <span>اعرف المزيد</span>
                 <ChevronRight className="size-3.5" strokeWidth={2.5} />
               </Link>
             </div>
@@ -69,7 +69,7 @@ export function AnniversaryBanner({ className }: AnniversaryBannerProps) {
               variant="ghost"
               size="icon"
               className="size-8 justify-self-end rounded-full text-zinc-300 hover:bg-zinc-800 hover:text-white"
-              aria-label="Close announcement banner"
+              aria-label="إغلاق الإعلان"
               onClick={closeBanner}
             >
               <X className="size-4" strokeWidth={2} />
