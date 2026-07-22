@@ -45,13 +45,6 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const setLocale = useAppSettingsStore((state) => state.setLocale);
 
   useEffect(() => {
-    const cookieLocale = readLocaleFromCookie();
-    if (cookieLocale && cookieLocale !== locale) {
-      setLocale(cookieLocale);
-    }
-  }, [locale, setLocale]);
-
-  useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = getDir(locale);
   }, [locale]);

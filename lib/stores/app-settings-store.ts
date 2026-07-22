@@ -2,6 +2,17 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from "@/lib/constants"
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+const getInitialLocale = (): Locale => {
+  if (typeof document === "undefined") {
+    return DEFAULT_LOCALE;
+  }
+
+  const htmlLocale = document.documentElement.lang;
+  return SUPPORTED_LOCALES.includes(htmlLocale as Locale)
+    ? (htmlLocale as Locale)
+    : DEFAULT_LOCALE;
+};
+
 interface AppSettingsState {
   noAdsMode: boolean;
   disableHeroTrailers: boolean;
@@ -16,7 +27,7 @@ export const useAppSettingsStore = create<AppSettingsState>()(
     (set) => ({
       noAdsMode: false,
       disableHeroTrailers: false,
-      locale: DEFAULT_LOCALE,
+      locale: getInitialLocale(),
       setNoAdsMode: (enabled) => set({ noAdsMode: enabled }),
       setDisableHeroTrailers: (enabled) =>
         set({ disableHeroTrailers: enabled }),
@@ -28,6 +39,10 @@ export const useAppSettingsStore = create<AppSettingsState>()(
     }),
     {
       name: "app-settings-storage",
+      partialize: (state) => ({
+        noAdsMode: state.noAdsMode,
+        disableHeroTrailers: state.disableHeroTrailers,
+      }),
     },
   ),
 );
